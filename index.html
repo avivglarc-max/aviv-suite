@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AVIV ARCHIDESIGN | Pro Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1a2b3c; --navy-mid: #2e4057; --accent: #c8a96e; --gold: #c5a059;
+  --white: #f8f6f1; --text: #1a2b3c; --text-muted: #6b7a8d;
+  --border: #ddd8ce; --bg: #f3f0ea; --card: #ffffff;
+  --success: #27ae60; --danger: #e74c3c; --medium: #e67e22;
+  --sidebar-bg: #2d3436; --urgent: #d63031; --normal: #27ae60;
+  --line: #e0dcd6;
+}
+body { font-family: 'Heebo', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.1; overflow-x: hidden; }
+
+/* ===== GLOBAL NAV ===== */
+.global-nav {
+  background: var(--navy);
+  color: var(--white);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  border-bottom: 3px solid var(--accent);
+}
+.global-nav-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+.brand {
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+.brand-name { font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+.brand-sub { font-size: 9px; color: rgba(255,255,255,0.5); }
+.app-switcher { display: flex; align-items: stretch; flex: 1; }
+.app-tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.app-tab:hover { color: white; background: rgba(255,255,255,0.05); }
+.app-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(200,169,110,0.1); }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 6px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.nav-btn {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: 'Heebo', sans-serif;
+  transition: 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.2); }
+.nav-btn.accent { background: var(--accent); color: var(--navy); font-weight: bold; }
+
+/* ===== APP PANELS ===== */
+.app-panel { display: none; }
+.app-panel.active { display: block; }
+
+/* ===== IMPORT MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 5000;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.modal-title { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.modal-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+.modal-options { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.modal-btn {
+  padding: 12px 20px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  background: white;
+  transition: 0.2s;
+  min-width: 120px;
+}
+.modal-btn:hover { border-color: var(--accent); background: #fffdf7; }
+.modal-btn.auto { border-color: var(--accent); background: var(--accent); color: var(--navy); }
+.modal-cancel { margin-top: 12px; font-size: 11px; color: var(--text-muted); cursor: pointer; text-decoration: underline; }
+
+/* ===== TASKS APP ===== */
+#tasks-app body, .tasks-wrap { display: flex; height: calc(100vh - 53px); overflow: hidden; }
+.tasks-wrap { display: flex; height: calc(100vh - 53px); overflow: hidden; }
+.tasks-sidebar { width: 260px; background: var(--sidebar-bg); color: white; display: flex; flex-direction: column; padding: 15px 12px; z-index: 10; flex-shrink: 0; }
+.logo-section { border-bottom: 1px solid var(--accent); padding-bottom: 12px; margin-bottom: 20px; text-align: center; cursor: pointer; }
+.logo-text { font-size: 1.1rem; font-weight: 300; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+.project-item-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; border-radius: 4px; transition: 0.3s; background: rgba(255,255,255,0.05); padding-right: 8px; }
+.project-item-container.active { background: var(--accent); border-left: 4px solid var(--gold); }
+.project-item-link { flex-grow: 1; padding: 9px; cursor: pointer; font-size: 12px; color: white; text-decoration: none; display: block; }
+.edit-proj-btn { background: none; border: none; color: rgba(255,255,255,0.4); cursor: pointer; font-size: 11px; }
+.tasks-main { flex: 1; padding: 25px; overflow-y: auto; background: linear-gradient(135deg, #fdfcfb 0%, #f2ede4 100%); }
+.tasks-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.tabs-container { display: flex; gap: 2px; margin-bottom: 15px; }
+.tab-btn { padding: 7px 18px; border: none; background: #eee; cursor: pointer; font-size: 12px; font-weight: bold; border-radius: 4px 4px 0 0; color: #666; transition: 0.2s; font-family: 'Heebo', sans-serif; }
+.tab-btn.active { background: var(--card); color: var(--accent); border: 1px solid var(--line); border-bottom: none; }
+.input-row { display: flex; gap: 8px; margin-bottom: 15px; background: var(--card); padding: 8px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); align-items: center; border: 1px solid var(--line); flex-wrap: wrap; }
+.input-group { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 80px; }
+.input-group label { font-size: 10px; font-weight: bold; color: var(--accent); white-space: nowrap; }
+.tasks-main input[type=text], .tasks-main input[type=date], .tasks-main select { padding: 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; width: 100%; background: #fafafa; outline: none; font-family: 'Heebo', sans-serif; }
+.cons-dropdown { position: relative; flex: 1.2; min-width: 100px; }
+.cons-select-header { padding: 6px; border: 1px solid var(--line); background: #fafafa; border-radius: 4px; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.cons-list-popup { position: absolute; top: 100%; right: 0; left: 0; background: white; border: 1px solid var(--line); border-radius: 4px; z-index: 100; max-height: 200px; overflow-y: auto; display: none; padding: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.btn-add { background: var(--sidebar-bg); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s; white-space: nowrap; font-size: 12px; font-family: 'Heebo', sans-serif; }
+.action-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; background: rgba(181, 141, 103, 0.05); padding: 12px; border-radius: 8px; border: 1px solid var(--line); }
+.print-options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tasks-card { background: var(--card); border-radius: 0 8px 8px 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); padding: 15px; border: 1px solid var(--line); }
+.tasks-card table { width: 100%; border-collapse: collapse; }
+.tasks-card th { text-align: right; padding: 8px; color: var(--accent); font-size: 11px; border-bottom: 2px solid var(--line); }
+.tasks-card td { padding: 6px 8px; border-bottom: 1px solid #f0f0f0; font-size: 12px; height: 30px; }
+.note-cell { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.editable { cursor: pointer; border-bottom: 1px dashed transparent; }
+.editable:hover { border-bottom-color: var(--accent); background: #fffcf5; }
+.edit-input { width: 100%; padding: 3px; border: 1px solid var(--gold); border-radius: 2px; font-size: 12px; font-family: 'Heebo', sans-serif; }
+.status-pill { padding: 3px 8px; border-radius: 15px; border: none; font-size: 10px; font-weight: bold; cursor: pointer; color: white; font-family: 'Heebo', sans-serif; }
+.prio-pill { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; }
+.tasks-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.btn-tool { background: rgba(255,255,255,0.1); color: #ccc; border: none; padding: 6px; font-size: 10px; border-radius: 4px; cursor: pointer; font-family: 'Heebo', sans-serif; }
+.print-group-header { display: none; background: #eee; padding: 5px 10px; font-weight: bold; font-size: 14px; margin-top: 15px; border-right: 4px solid var(--gold); }
+
+/* ===== QUANTITIES APP ===== */
+.qty-header { background: var(--navy); color: var(--white); padding: 5px 15px; border-bottom: 2px solid var(--accent); }
+.qty-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.project-tabs-qty { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; }
+.qty-tab { padding: 4px 8px; background: var(--navy-mid); border-radius: 4px; white-space: nowrap; font-size: 11px; color: white; cursor: pointer; }
+.qty-tab.active { background: var(--accent); color: var(--navy); font-weight: bold; }
+.qty-container { max-width: 1750px; margin: 0 auto; padding: 5px; display: grid; grid-template-columns: 1fr 300px; gap: 10px; }
+@media (max-width: 900px) {
+  .qty-container { grid-template-columns: 1fr; }
+  .item-row { display: flex !important; flex-direction: column !important; gap: 6px !important; padding: 8px !important; border: 1px solid var(--border) !important; border-radius: 8px !important; margin-bottom: 8px !important; }
+  .qty-sidebar { order: -1; }
+}
+.qty-card { background: var(--card); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.qty-card-header { padding: 6px 12px; background: #faf9f7; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; }
+.item-row { display: grid; gap: 5px; padding: 4px 12px; border-bottom: 1px solid #eee; position: relative; background: white; align-items: center; }
+.row-tiles { grid-template-columns: 35px 90px 50px 40px 80px 1fr 60px 80px 45px 45px 45px 75px auto; }
+.row-sanitary { grid-template-columns: 35px 120px 65px 1fr 100px 100px auto; }
+.qty-app input, .qty-app select { width: 100%; padding: 4px; border: 1px solid var(--border); border-radius: 4px; font-family: 'Heebo', sans-serif; font-size: 12px; }
+.label-mini { font-size: 9px; color: var(--text-muted); margin-bottom: 1px; font-weight: 600; display: block; }
+.btn { padding: 5px 8px; border-radius: 5px; border: none; cursor: pointer; font-weight: 600; font-size: 11px; font-family: 'Heebo', sans-serif; }
+.btn-primary { background: var(--navy); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-accent { background: var(--accent); color: var(--navy); }
+.btn-danger { background: var(--danger); color: white; }
+.filter-btn { opacity: 0.6; }
+.filter-btn.active { opacity: 1; border: 1px solid var(--navy); }
+.highlight-box { font-weight: bold; background: var(--accent); padding: 3px; border-radius: 4px; text-align: center; color: var(--navy); font-size: 11px; min-height: 24px; display: flex; align-items: center; justify-content: center; }
+.room-gallery { display: flex; gap: 10px; padding: 10px; overflow-x: auto; background: #f9f9f9; border-top: 1px solid #eee; }
+.thumb-container { position: relative; width: 120px; height: 120px; border: 2px solid var(--navy); border-radius: 8px; overflow: hidden; flex-shrink: 0; cursor: pointer; }
+.thumb-container img { width: 100%; height: 100%; object-fit: cover; }
+.btn-del-img { position: absolute; top: 0; left: 0; background: var(--danger); color: white; border: none; font-size: 10px; padding: 2px 6px; cursor: pointer; z-index: 20; }
+
+/* ===== PROJECT MANAGEMENT APP ===== */
+.proj-layout { display: grid; grid-template-columns: 260px 1fr; height: calc(100vh - 53px); overflow: hidden; }
+.proj-sidebar { background: var(--navy); color: white; overflow-y: auto; padding: 15px 12px; display: flex; flex-direction: column; gap: 10px; }
+.proj-sidebar-title { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-top: 8px; margin-bottom: 4px; }
+.proj-list-item { padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; background: rgba(255,255,255,0.06); transition: 0.2s; border-right: 3px solid transparent; }
+.proj-list-item:hover { background: rgba(255,255,255,0.12); }
+.proj-list-item.active { background: rgba(200,169,110,0.2); border-right-color: var(--accent); color: var(--accent); }
+.proj-main { overflow-y: auto; background: var(--bg); }
+.proj-topbar { background: white; border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10; }
+.proj-title-input { font-size: 18px; font-weight: 800; color: var(--navy); border: none; background: transparent; outline: none; font-family: 'Heebo', sans-serif; flex: 1; min-width: 200px; }
+.proj-section { padding: 15px 20px; }
+.proj-section-title { font-size: 13px; font-weight: 800; color: var(--navy); border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+/* Contacts */
+.contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.contact-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px; border-top: 3px solid var(--accent); }
+.contact-role { font-size: 9px; font-weight: 800; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.contact-field { margin-bottom: 6px; }
+.contact-field label { font-size: 9px; color: var(--text-muted); display: block; margin-bottom: 2px; font-weight: 600; }
+.contact-field input { width: 100%; padding: 5px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 12px; font-family: 'Heebo', sans-serif; }
+.contact-note-btn { font-size: 10px; color: var(--accent); cursor: pointer; text-decoration: underline; background: none; border: none; font-family: 'Heebo', sans-serif; padding: 0; }
+
+/* Financials */
+.finance-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.finance-kpi { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+.finance-kpi-label { font-size: 10px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+.finance-kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); }
+.finance-kpi-val.green { color: var(--success); }
+.finance-kpi-val.orange { color: var(--medium); }
+.finance-kpi-val.red { color: var(--danger); }
+.total-input-row { display: flex; align-items: center; gap: 10px; background: white; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; }
+.total-input-row label { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.total-input-row input { padding: 7px 12px; border: 2px solid var(--accent); border-radius: 6px; font-size: 18px; font-weight: 800; color: var(--navy); font-family: 'Heebo', sans-serif; width: 200px; }
+.stages-table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.stages-table th { background: var(--navy); color: white; padding: 10px 12px; font-size: 11px; text-align: right; font-weight: 600; }
+.stages-table td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; font-size: 12px; vertical-align: middle; }
+.stages-table tr:last-child td { border-bottom: none; }
+.stages-table tr:hover td { background: #fffdf8; }
+.pct-input { width: 60px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; font-family: 'Heebo', sans-serif; font-size: 12px; text-align: center; }
+.amount-display { font-weight: 700; color: var(--navy); }
+.stage-status-sel { padding: 3px 8px; border-radius: 12px; border: none; font-size: 10px; font-weight: 700; cursor: pointer; font-family: 'Heebo', sans-serif; }
+.pay-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; }
+.pay-badge.paid { background: #d4edda; color: #155724; }
+.pay-badge.partial { background: #fff3cd; color: #856404; }
+.pay-badge.pending { background: #f8d7da; color: #721c24; }
+.pay-date { font-size: 10px; color: var(--text-muted); }
+
+/* Progress bar */
+.progress-wrap { background: #f0ece4; border-radius: 100px; height: 8px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 100px; transition: width 0.4s ease; }
+
+/* Gantt */
+.gantt-wrap { overflow-x: auto; }
+.gantt-grid { display: grid; background: white; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; min-width: 700px; }
+.gantt-header { display: grid; grid-template-columns: 180px 1fr; background: var(--navy); color: white; padding: 8px 12px; font-size: 11px; font-weight: 600; }
+.gantt-row { display: grid; grid-template-columns: 180px 1fr; align-items: center; border-bottom: 1px solid #f0f0f0; padding: 0 0 0 12px; min-height: 38px; }
+.gantt-row:hover { background: #fffdf8; }
+.gantt-name { font-size: 11px; color: var(--navy); padding: 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gantt-bar-area { padding: 6px 8px; }
+.gantt-bar { height: 18px; border-radius: 4px; display: flex; align-items: center; padding: 0 6px; font-size: 9px; font-weight: 700; color: white; white-space: nowrap; overflow: hidden; cursor: pointer; transition: 0.2s; }
+.gantt-bar:hover { filter: brightness(1.1); }
+
+/* Work stages panel */
+.work-stages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.work-stage-card { background: white; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: 0.2s; }
+.work-stage-card.disabled { opacity: 0.45; }
+.wsc-header { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wsc-title { font-size: 12px; font-weight: 700; color: var(--navy); }
+.wsc-phase { font-size: 9px; color: var(--text-muted); font-weight: 600; }
+.wsc-body { padding: 0 12px 10px; font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+.wsc-toggle { width: 36px; height: 20px; background: #ddd; border-radius: 100px; position: relative; cursor: pointer; transition: 0.3s; flex-shrink: 0; border: none; }
+.wsc-toggle.on { background: var(--accent); }
+.wsc-toggle::after { content: ''; position: absolute; width: 14px; height: 14px; background: white; border-radius: 50%; top: 3px; right: 3px; transition: 0.3s; }
+.wsc-toggle.on::after { right: auto; left: 3px; }
+.stage-date-row { display: flex; gap: 6px; padding: 0 12px 10px; }
+.stage-date-row input { flex: 1; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; font-size: 10px; font-family: 'Heebo', sans-serif; }
+.stage-date-label { font-size: 9px; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 2px; }
+
+/* Notes log */
+.notes-log { background: white; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.note-entry { padding: 10px 14px; border-bottom: 1px solid #f5f5f5; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.note-from { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.note-from.client { background: #e3f2fd; color: #0d47a1; }
+.note-from.contractor { background: #fce4ec; color: #880e4f; }
+.note-from.supervisor { background: #e8f5e9; color: #1b5e20; }
+.note-from.internal { background: #fff8e1; color: #f57f17; }
+.note-text { font-size: 12px; color: var(--text); line-height: 1.5; }
+.note-date { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+.note-add-row { display: flex; gap: 8px; padding: 10px 14px; background: #fafafa; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.note-add-row select, .note-add-row input, .note-add-row textarea { font-family: 'Heebo', sans-serif; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; }
+.note-add-row textarea { flex: 1; resize: none; min-width: 150px; height: 38px; }
+
+@media (max-width: 900px) {
+  .proj-layout { grid-template-columns: 1fr; }
+  .proj-sidebar { height: auto; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .global-nav, .no-print, .btn, .tasks-sidebar, .move-controls, .upload-section,
+  .input-row, .action-bar, .tabs-container, .qty-header, .qty-sidebar, .proj-sidebar,
+  .proj-topbar, #projFinanceHero { display: none !important; }
+  body { background: white; margin: 0; padding: 0; font-family: "Heebo", "Arial", sans-serif; }
+  .app-panel { display: block !important; }
+  .tasks-wrap { display: block !important; height: auto !important; }
+
+  /* ── QUANTITIES: one room per page, like PDF ── */
+  @page { size: A4 portrait; margin: 14mm 12mm 10mm 12mm; }
+  .qty-container { display: block !important; width: 100%; padding: 0; }
+  .qty-card.no-print { display: none !important; }
+  .qty-card-header.no-print { display: none !important; }
+  .qty-card {
+    display: block !important; border: none !important; margin: 0 !important; padding: 0 !important;
+    page-break-after: always !important; page-break-inside: avoid;
+    width: 100% !important; box-shadow: none !important; overflow: visible !important;
+  }
+  .qty-card:last-child { page-break-after: auto !important; }
+
+  /* Logo bar */
+  .room-print-header {
+    display: flex !important; justify-content: space-between; align-items: flex-end;
+    border-bottom: 3px solid #c8a96e; padding-bottom: 5px; margin-bottom: 8px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .company-brand { font-size: 20px; font-weight: 800; color: #1a2b3c; letter-spacing: 1px; }
+  .company-contact { font-size: 8px; color: #555; line-height: 1.5; text-align: left; }
+
+  /* Project info box */
+  .project-info-print {
+    display: block !important; border: 1px solid #bbb; padding: 5px 10px;
+    margin-bottom: 8px; font-size: 10px; line-height: 1.7;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* Room name — large box right-aligned like PDF */
+  .qty-card-header.print-only {
+    display: flex !important; justify-content: flex-end; margin-bottom: 8px;
+  }
+  .qty-card-header.print-only .room-name-box {
+    font-size: 20px; font-weight: 800; border: 2px solid #000;
+    padding: 5px 28px; background: #f0f0f0; display: inline-block;
+    text-align: center; min-width: 200px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* Data table */
+  .item-row { display: none !important; }
+  .print-only { display: block !important; }
+  .print-table { width: 100%; border-collapse: collapse; display: table !important; font-size: 10px; margin-top: 2px; }
+  .print-table tr { display: table-row !important; }
+  .print-table th {
+    text-align: right; padding: 4px 8px; font-size: 9px; font-weight: 800;
+    text-decoration: underline; border-bottom: 2px solid #000; vertical-align: bottom;
+  }
+  .print-table td { text-align: right; padding: 5px 8px; border-bottom: 1px solid #bbb; vertical-align: middle; }
+  .print-table tr:last-child td { border-bottom: 2px solid #000; }
+  .print-box {
+    display: inline-block; border: 2px solid #000; padding: 3px 10px;
+    font-size: 11px; font-weight: 800; text-align: center; min-width: 55px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* Images */
+  .room-gallery { display: flex !important; flex-wrap: wrap; justify-content: center; margin-top: 14px !important; gap: 8px; background: transparent !important; border: none !important; padding: 0 !important; }
+  .thumb-container { display: inline-block !important; width: calc(50% - 8px) !important; height: auto !important; border: 1px solid #888 !important; margin: 0 !important; }
+  .thumb-container img { width: 100% !important; height: auto !important; max-height: 200px; object-fit: contain !important; }
+  .btn-del-img { display: none !important; }
+  .filtered-out { display: none !important; }
+
+  /* ── TASKS PRINT ── */
+  .tasks-card tr { display: none !important; }
+  .tasks-card thead tr { display: table-row !important; }
+  .tasks-card tr.is-selected-for-print { display: table-row !important; }
+  .print-group-header { display: block !important; }
+  .tasks-card { box-shadow: none; padding: 0; border: none; }
+  .tasks-card td, .tasks-card th { font-size: 10px; padding: 3px; }
+  .note-cell { white-space: normal; overflow: visible; }
+
+  /* ── PROJECT MGMT PRINT ── */
+  .proj-layout { display: block !important; height: auto !important; overflow: visible !important; }
+  .proj-main { overflow: visible !important; height: auto !important; }
+  .proj-section { display: block !important; padding: 0 16px !important; page-break-inside: avoid; }
+  #psection-contacts, #psection-stages, #psection-finance, #psection-log { display: block !important; page-break-before: always; }
+  #psection-tasks { display: none !important; }
+  #psection-contacts { page-break-before: auto; }
+
+  /* Proj print page header */
+  .proj-print-page-hdr {
+    display: flex !important; justify-content: space-between; align-items: flex-end;
+    border-bottom: 3px solid #c8a96e; padding-bottom: 5px; margin-bottom: 12px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .proj-print-section-box {
+    display: flex !important; justify-content: flex-end; margin-bottom: 12px;
+  }
+  .proj-print-section-box span {
+    font-size: 18px; font-weight: 800; border: 2px solid #000;
+    padding: 5px 24px; background: #f0f0f0; display: inline-block;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  /* Contacts grid 2x2 */
+  .contacts-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px !important; }
+  .contact-card { border: 1px solid #999 !important; padding: 10px 12px !important; border-top-width: 3px !important; border-radius: 4px !important; break-inside: avoid; }
+  .contact-card input { border: none !important; background: transparent !important; font-size: 11px !important; color: black !important; padding: 0 !important; width: 100% !important; }
+  .contact-field label { font-size: 8px !important; font-weight: 700 !important; }
+
+  /* Payment table */
+  .stages-table { display: table !important; width: 100%; border-collapse: collapse; font-size: 10px; }
+  .stages-table tr { display: table-row !important; }
+  .stages-table th { background: #1a2b3c !important; color: white !important; padding: 6px 8px; text-align: right; font-size: 9px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .stages-table td { padding: 6px 8px; border-bottom: 1px solid #ddd; }
+  .stages-table tfoot { display: none !important; }
+  .stages-table input, .stages-table select { border: none !important; background: transparent !important; font-size: 10px !important; color: black !important; font-weight: inherit !important; appearance: none !important; padding: 0 !important; }
+  .total-input-row input { font-size: 16px !important; font-weight: 800 !important; border: none !important; background: transparent !important; }
+  .stage-status-sel { font-size: 9px !important; padding: 2px 6px !important; border-radius: 3px !important; }
+
+  /* Notes log */
+  .notes-log { border: 1px solid #ccc !important; border-radius: 4px !important; }
+  .note-entry { padding: 8px 12px !important; border-bottom: 1px solid #eee !important; }
+  .note-add-row { display: none !important; }
+
+  /* Work stages - print as table not cards */
+  .work-stages-grid { display: none !important; }
+  .gantt-wrap { page-break-inside: avoid; }
+}
+
+/* Hide print-only elements on screen */
+.print-only { display: none !important; }
+.project-info-print { display: none; }
+.room-print-header { display: none; }
+.proj-print-page-hdr { display: none; }
+.proj-print-section-box { display: none; }
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAV -->
+<nav class="global-nav no-print">
+  <div class="global-nav-inner">
+    <div class="brand" onclick="promptEditBrand()">
+      <div>
+        <div class="brand-name" id="brandNameDisplay">AVIV ARCHIDESIGN</div>
+        <div class="brand-sub">Pro Suite</div>
+      </div>
+    </div>
+    <div class="app-switcher">
+      <div class="app-tab active" id="nav-tasks" onclick="switchApp('tasks')">📋 ניהול משימות</div>
+      <div class="app-tab" id="nav-qty" onclick="switchApp('qty')">📐 כמויות</div>
+      <div class="app-tab" id="nav-proj" onclick="switchApp('proj')">🏗️ ניהול פרויקט</div>
+    </div>
+    <div class="nav-actions">
+      <span id="syncStatus" style="font-size:11px;font-weight:700;color:#c8a96e;padding:3px 9px;background:rgba(255,255,255,0.08);border-radius:10px;border:1px solid rgba(255,255,255,0.15);">☁️ מתחבר...</span>
+      <button class="nav-btn" onclick="openImportModal()">📥 טעינת גיבוי</button>
+      <button class="nav-btn" onclick="exportAll()">📤 גיבוי הכל</button>
+    </div>
+  </div>
+</nav>
+
+<!-- IMPORT MODAL -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal-box">
+    <div class="modal-title">📥 טעינת גיבוי</div>
+    <div class="modal-sub">בחר קובץ גיבוי — המערכת תזהה אוטומטית את סוגו ותטען אותו למקום הנכון</div>
+    <div class="modal-options">
+      <button class="modal-btn auto" onclick="triggerSmartImport()">🔍 זיהוי אוטומטי</button>
+      <button class="modal-btn" onclick="triggerImport('tasks')">📋 גיבוי משימות</button>
+      <button class="modal-btn" onclick="triggerImport('qty')">📐 גיבוי כמויות</button>
+    </div>
+    <div class="modal-cancel" onclick="closeImportModal()">ביטול</div>
+  </div>
+</div>
+
+<!-- hidden inputs -->
+<input type="file" id="smartImportFile" style="display:none" accept=".json" onchange="handleSmartImport(event)">
+<input type="file" id="tasksImportFile" style="display:none" accept=".json" onchange="handleTasksImport(event)">
+<input type="file" id="qtyImportFile" style="display:none" accept=".json" onchange="handleQtyImport(event)">
+
+<!-- ===== TASKS APP ===== -->
+<div class="app-panel active" id="panel-tasks">
+  <div class="tasks-wrap">
+    <div class="tasks-sidebar no-print">
+      <div class="logo-section" onclick="editLogo()">
+        <div id="tasksLogoDisplay" class="logo-text">Aviv Archidesign</div>
+        <small style="opacity:0.6; font-size:10px;">משימות</small>
+      </div>
+      <div id="taskProjectList" style="flex-grow:1; overflow-y:auto;"></div>
+      <div>
+        <input type="text" id="newProjName" placeholder="פרויקט חדש..." style="background:rgba(255,255,255,0.1); border:none; color:white; margin-bottom:5px; width:100%; padding:6px; border-radius:4px; font-size:12px; outline:none; font-family:'Heebo',sans-serif;">
+        <button class="btn-add" onclick="addTaskProject()" style="width:100%; margin-bottom:12px;">+ פרויקט</button>
+        <div class="tasks-footer">
+          <button class="btn-tool" onclick="exportTasksData()">📥 גיבוי</button>
+          <button class="btn-tool" onclick="triggerImport('tasks')">📤 טעינה</button>
+          <button class="btn-tool" onclick="manageConsultants()" style="grid-column:span 2;">👷 ניהול יועצים</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tasks-main">
+      <div id="tasksWorkspace" style="display:none;">
+        <div class="tasks-header-row">
+          <h1 id="tasksProjectTitle" style="margin:0; font-weight:300; font-size:1.4rem;"></h1>
+          <div class="no-print">
+            <button class="btn-add" style="background:none; border:1px solid var(--accent); color:var(--accent);" onclick="window.print()">🖨️ הדפסה</button>
+          </div>
+        </div>
+        <div class="action-bar no-print">
+          <div style="display:flex; gap:15px; align-items:center; margin-bottom:5px;">
+            <div>
+              <label style="font-size:11px; font-weight:bold; color:var(--accent);">סנן לפי בניין:</label>
+              <select id="filterBuilding" style="padding:3px; font-size:11px; min-width:120px;" onchange="applyMultiFilter()">
+                <option value="all">כל הבניינים</option>
+              </select>
+            </div>
+          </div>
+          <div style="font-size:11px; font-weight:bold; color:var(--accent); margin-bottom:5px;">יועצים להדפסה:</div>
+          <div id="printMultiSelect" class="print-options"></div>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button class="btn-add" style="padding:4px 10px; font-size:11px;" onclick="applyMultiFilter()">החל סינון</button>
+            <button class="btn-add" style="padding:4px 10px; font-size:11px; background:#666;" onclick="resetFilter()">הצג הכל</button>
+            <button class="btn-add" style="padding:4px 10px; font-size:11px; background:var(--gold); color:black;" onclick="window.print()">🖨️ הדפס</button>
+          </div>
+        </div>
+        <div class="tabs-container no-print">
+          <button id="activeTabBtn" class="tab-btn active" onclick="switchTaskTab('active')">משימות פעילות</button>
+          <button id="archiveTabBtn" class="tab-btn" onclick="switchTaskTab('archive')">ארכיון (בוצע)</button>
+        </div>
+        <div class="input-row no-print" id="tasksInputSection">
+          <div class="input-group" style="flex:2;"><label>משימה</label><input type="text" id="taskDesc"></div>
+          <div class="input-group" style="flex:0.4;"><label>בניין</label><input type="text" id="taskBuilding"></div>
+          <div class="input-group" style="flex:0.3;"><label>דירה</label><input type="text" id="taskApt"></div>
+          <div class="input-group cons-dropdown">
+            <label>יועצים</label>
+            <div class="cons-select-header" onclick="toggleConsPopup()"><span id="consLabel" style="font-size:10px;">בחר...</span><span>▼</span></div>
+            <div id="consPopup" class="cons-list-popup"></div>
+          </div>
+          <div class="input-group" style="flex:0.5;"><label>דחיפות</label>
+            <select id="taskPriority">
+              <option value="רגיל">רגיל</option>
+              <option value="בינוני">בינוני</option>
+              <option value="דחוף">דחוף 🔥</option>
+            </select>
+          </div>
+          <div class="input-group" style="flex:0.5;"><label>תאריך</label><input type="date" id="targetDate"></div>
+          <button class="btn-add" onclick="addTask()">הוסף</button>
+        </div>
+        <div class="tasks-card">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:25%">תיאור משימה</th><th>בניין</th><th>דירה</th>
+                <th>יועצים</th><th>דחיפות</th><th>תאריך</th>
+                <th style="width:18%">הערות</th><th>סטטוס</th><th class="no-print"></th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tasksEmpty" style="display:flex; align-items:center; justify-content:center; height:300px; color:#aaa; font-size:14px;">
+        בחר פרויקט מהתפריט הצדדי או צור פרויקט חדש
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUANTITIES APP ===== -->
+<div class="app-panel qty-app" id="panel-qty">
+  <div class="qty-header no-print">
+    <div class="qty-header-top">
+      <div style="display:flex; gap:5px;">
+        <button class="btn btn-accent" onclick="createNewQtyProject()">+ פרויקט</button>
+        <button class="btn btn-success" onclick="addNewRoom()">➕ חדר</button>
+      </div>
+      <div style="display:flex; gap:5px;">
+        <button class="btn" style="background:rgba(255,255,255,0.1); color:white;" onclick="exportCurrentQtyProject()">📤 גיבוי פרויקט</button>
+      </div>
+    </div>
+    <div class="project-tabs-qty" id="qtyProjectTabs"></div>
+  </div>
+  <div class="qty-container">
+    <div class="qty-main-content">
+      <div class="qty-card no-print">
+        <div class="qty-card-header"><b>פרטי פרויקט</b></div>
+        <div style="padding:8px; display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px;">
+          <div><span class="label-mini">לקוח</span><input type="text" id="clientName" onchange="updateQtyProjectField('clientName',this.value)"></div>
+          <div><span class="label-mini">טלפון</span><input type="tel" id="clientPhone" onchange="updateQtyProjectField('clientPhone',this.value)"></div>
+          <div><span class="label-mini">כתובת</span><input type="text" id="clientAddr" onchange="updateQtyProjectField('clientAddr',this.value)"></div>
+          <div><span class="label-mini">ספק</span><select id="mainSupplier" onchange="updateQtyProjectField('supplier',this.value)"></select></div>
+        </div>
+        <div class="qty-card-header" style="background:#eee;">
+          <b>סינון להפקה:</b>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-primary filter-btn" id="filter-all" onclick="setGlobalFilter('all')">הכל</button>
+            <button class="btn btn-success filter-btn" id="filter-tiles" onclick="setGlobalFilter('tiles')">ריצוף וחיפוי</button>
+            <button class="btn btn-accent filter-btn" id="filter-sanitary" onclick="setGlobalFilter('sanitary')">כלים סניטריים</button>
+          </div>
+        </div>
+      </div>
+      <div id="roomsLayout"></div>
+    </div>
+    <div class="qty-sidebar no-print">
+      <button class="btn btn-success" style="width:100%; margin-bottom:10px;" onclick="addNewRoom()">➕ הוסף חדר</button>
+      <div class="qty-card"><div class="qty-card-header"><b>סיכום כללי</b></div><div id="summaryBox" style="padding:8px;"></div></div>
+      <button class="btn btn-accent" style="width:100%; margin-top:10px;" onclick="printQtyProject()">🖨️ הדפס פרויקט</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROJECT MANAGEMENT APP ===== -->
+<div class="app-panel" id="panel-proj">
+  <div class="proj-layout">
+    <div class="proj-sidebar no-print">
+      <div class="proj-sidebar-title">פרויקטים</div>
+      <div id="projList" style="flex:1; overflow-y:auto;"></div>
+      <div style="margin-top:8px;">
+        <input type="text" id="newProjMgmtName" placeholder="שם פרויקט..." style="width:100%; padding:7px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; border-radius:6px; font-size:12px; font-family:'Heebo',sans-serif; outline:none; margin-bottom:6px;">
+        <button onclick="addProjMgmt()" style="width:100%; background:var(--accent); color:var(--navy); border:none; padding:8px; border-radius:6px; cursor:pointer; font-weight:800; font-family:'Heebo',sans-serif; margin-bottom:10px;">+ פרויקט חדש</button>
+        <div class="proj-sidebar-title" style="margin-top:8px;">כלים</div>
+        <button onclick="exportProjMgmt()" style="width:100%; margin-bottom:5px; padding:7px; background:rgba(255,255,255,0.1); color:#ccc; border:none; border-radius:4px; cursor:pointer; font-size:11px; font-family:'Heebo',sans-serif;">📥 גיבוי ניהול</button>
+        <button onclick="window.print()" style="width:100%; padding:7px; background:rgba(255,255,255,0.1); color:#ccc; border:none; border-radius:4px; cursor:pointer; font-size:11px; font-family:'Heebo',sans-serif;">🖨️ הדפס</button>
+      </div>
+    </div>
+    <div class="proj-main">
+      <div id="projEmpty" style="display:flex; align-items:center; justify-content:center; height:400px; color:#aaa; font-size:14px;">בחר פרויקט מהתפריט הצדדי או צור פרויקט חדש</div>
+      <div id="projDetail" style="display:none;">
+        <div class="proj-topbar">
+          <div style="flex:1;">
+            <input class="proj-title-input" id="projDetailTitle" placeholder="שם פרויקט..." oninput="updateProjField('name',this.value)">
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;" id="projDetailSub"></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <div style="background:var(--bg); border-radius:8px; padding:6px 12px; text-align:center;">
+              <div style="font-size:9px; color:var(--text-muted); font-weight:700;">התקדמות</div>
+              <div style="font-size:16px; font-weight:800; color:var(--navy);" id="projOverallPct">0%</div>
+            </div>
+            <div style="width:100px;"><div class="progress-wrap"><div class="progress-fill" id="projOverallBar" style="width:0%"></div></div></div>
+            <!-- project type: select + free text -->
+            <div style="display:flex; align-items:center; gap:6px;">
+              <select id="projTypeSelect" onchange="updateProjFieldAndType('type',this.value)" style="padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-family:'Heebo',sans-serif; font-size:12px;">
+                <option value="renovation">🔨 שיפוץ עם קבלן</option>
+                <option value="interior">🎨 עיצוב פנים</option>
+                <option value="permit">📋 תכנון + היתר</option>
+                <option value="extension">🏗️ תוספת בנייה</option>
+                <option value="custom">✏️ סוג אחר...</option>
+              </select>
+              <input type="text" id="projTypeCustom" placeholder="הקלד סוג פרויקט..." oninput="updateProjField('customType',this.value)" style="display:none; padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-family:'Heebo',sans-serif; font-size:12px; width:160px;">
+            </div>
+          </div>
+        </div>
+
+        <div id="projFinanceHero"></div>
+
+        <!-- TABS -->
+        <div style="display:flex; gap:0; padding:0 20px; background:white; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:5;" class="no-print">
+          <button class="proj-sec-tab active" onclick="showProjSection('contacts')" id="psec-contacts">👥 אנשי קשר</button>
+          <button class="proj-sec-tab" onclick="showProjSection('stages')" id="psec-stages">📊 שלבי עבודה</button>
+          <button class="proj-sec-tab" onclick="showProjSection('finance')" id="psec-finance">💰 תשלומים</button>
+          <button class="proj-sec-tab" onclick="showProjSection('log')" id="psec-log">💬 יומן</button>
+          <button class="proj-sec-tab" onclick="showProjSection('tasks')" id="psec-tasks">✅ משימות</button>
+          <div style="margin-right:auto; display:flex; align-items:center; padding:0 8px;">
+            <button onclick="openProjPrintDialog()" style="background:var(--accent); color:var(--navy); border:none; padding:5px 14px; border-radius:4px; cursor:pointer; font-size:11px; font-weight:700; font-family:'Heebo',sans-serif;">🖨️ הדפסה</button>
+          </div>
+        </div>
+
+        <!-- ── CONTACTS ── -->
+        <div class="proj-section" id="psection-contacts">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div class="proj-section-title" style="margin-bottom:0;">👥 אנשי קשר</div>
+            <button onclick="addNewContactCard()" style="background:var(--navy); color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:700; font-family:'Heebo',sans-serif;">+ הוסף איש קשר</button>
+          </div>
+          <!-- contact list (scrollable, rendered by JS) -->
+          <div id="contactsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- ── STAGES ── -->
+        <div class="proj-section" id="psection-stages" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div class="proj-section-title" style="margin-bottom:0;">📊 שלבי עבודה</div>
+            <button onclick="addCustomStage()" style="background:var(--navy); color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:700; font-family:'Heebo',sans-serif;">+ הוסף שלב ידני</button>
+          </div>
+          <div id="workStagesGrid" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <div class="proj-section-title" style="margin-top:20px; display:flex; align-items:center;">
+            📅 לוח זמנים <div id="ganttToggle" style="margin-right:auto;"></div>
+          </div>
+          <div class="gantt-wrap"><div id="ganttGrid"></div></div>
+        </div>
+
+        <!-- ── FINANCE ── -->
+        <div class="proj-section" id="psection-finance" style="display:none;">
+          <div class="proj-section-title">💰 ניהול תשלומים ותוספות</div>
+
+          <!-- Contract price -->
+          <div class="total-input-row" style="margin-bottom:12px;">
+            <label style="font-weight:800;">💵 מחיר הסכם בסיסי (₪):</label>
+            <input type="number" id="totalContractPrice" placeholder="0" oninput="updateProjField('totalPrice', parseFloat(this.value)||0); saveProjMgmt()" style="font-size:16px;font-weight:800;width:160px;">
+            <span style="font-size:11px; color:var(--text-muted);">הסכומים מחושבים אוטומטית לפי האחוזים</span>
+          </div>
+
+          <!-- KPIs -->
+          <div id="financeKPIs" style="margin-bottom:14px;"></div>
+
+          <!-- TABS inside finance -->
+          <div style="display:flex; gap:2px; margin-bottom:0; border-bottom:2px solid var(--border);">
+            <button class="fin-tab active" id="ftab-payments" onclick="showFinTab('payments')" style="padding:7px 16px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent);margin-bottom:-2px;font-family:'Heebo',sans-serif;">📋 שלבי תשלום</button>
+            <button class="fin-tab" id="ftab-extras" onclick="showFinTab('extras')" style="padding:7px 16px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:700;color:#888;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:'Heebo',sans-serif;">➕ תוספות / שינויים</button>
+            <button class="fin-tab" id="ftab-received" onclick="showFinTab('received')" style="padding:7px 16px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:700;color:#888;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:'Heebo',sans-serif;">✅ תשלומים שהתקבלו</button>
+          </div>
+
+          <!-- Payment stages -->
+          <div id="fin-payments" style="margin-top:12px;">
+            <table class="stages-table">
+              <thead><tr>
+                <th>שלב תשלום</th>
+                <th style="width:65px;">%</th>
+                <th style="width:100px;">סכום (₪)</th>
+                <th style="width:110px;">תאריך יעד</th>
+                <th style="width:95px;">סטטוס</th>
+                <th style="width:110px;">תאריך קבלה</th>
+                <th style="width:90px;">שולם בפועל ₪</th>
+                <th class="no-print" style="width:28px;"></th>
+              </tr></thead>
+              <tbody id="paymentStagesBody"></tbody>
+              <tfoot><tr style="background:#f8f8f8;"><td colspan="8" style="padding:8px 12px;">
+                <button onclick="addPaymentStage()" style="background:var(--navy);color:white;border:none;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:11px;font-family:'Heebo',sans-serif;">+ הוסף שלב</button>
+                <span id="payPctTotal" style="margin-right:12px;font-size:11px;font-weight:700;color:var(--text-muted);"></span>
+              </td></tr></tfoot>
+            </table>
+          </div>
+
+          <!-- Extras / Change orders -->
+          <div id="fin-extras" style="display:none; margin-top:12px;">
+            <div style="margin-bottom:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button onclick="addExtra()" style="background:var(--navy);color:white;border:none;padding:7px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Heebo',sans-serif;">+ הוסף תוספת / שינוי</button>
+              <span style="font-size:11px;color:var(--text-muted);">Change Orders, תוספות עבודה, הנחות וכדומה</span>
+            </div>
+            <table class="stages-table" id="extrasTable">
+              <thead><tr>
+                <th>תיאור</th>
+                <th style="width:80px;">סוג</th>
+                <th style="width:110px;">סכום (₪)</th>
+                <th style="width:110px;">תאריך</th>
+                <th style="width:95px;">סטטוס</th>
+                <th style="width:140px;">הערה</th>
+                <th class="no-print" style="width:28px;"></th>
+              </tr></thead>
+              <tbody id="extrasBody"></tbody>
+            </table>
+            <div id="extrasSummary" style="margin-top:10px; padding:10px 14px; background:#f8f6f0; border-radius:8px; font-size:12px;"></div>
+          </div>
+
+          <!-- Received payments log -->
+          <div id="fin-received" style="display:none; margin-top:12px;">
+            <div style="margin-bottom:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <div style="background:#edfbf3; border:1px solid #a8e6bf; border-radius:8px; padding:8px 14px; font-size:11px; color:#1a5e34; flex:1;">
+                ✅ <strong>אוטומטי:</strong> כשמסמנים "שולם" בשלבי תשלום — הרשומה נוצרת כאן אוטומטית. ניתן גם להוסיף תשלומים ידניים (פרלנס, ביניים, ועוד).
+              </div>
+              <button onclick="addReceivedPayment()" style="background:var(--success);color:white;border:none;padding:7px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Heebo',sans-serif;white-space:nowrap;">+ תשלום ידני</button>
+            </div>
+            <table class="stages-table">
+              <thead><tr>
+                <th>תיאור / מאת</th>
+                <th style="width:120px;">סכום שהתקבל ₪</th>
+                <th style="width:110px;">תאריך</th>
+                <th style="width:100px;">אמצעי תשלום</th>
+                <th style="width:130px;">הערה</th>
+                <th class="no-print" style="width:28px;"></th>
+              </tr></thead>
+              <tbody id="receivedBody"></tbody>
+            </table>
+            <div id="receivedSummary" style="margin-top:10px; padding:10px 14px; background:#edfbf3; border-radius:8px; font-size:12px;"></div>
+          </div>
+        </div>
+
+        <!-- ── LOG ── -->
+        <div class="proj-section" id="psection-log" style="display:none;">
+          <div class="proj-section-title">💬 יומן תקשורת</div>
+          <div class="notes-log">
+            <div id="notesLogBody"></div>
+            <div class="note-add-row">
+              <select id="noteFrom" style="min-width:130px;">
+                <option value="client">🏠 לקוח</option>
+                <option value="contractor">🔨 קבלן</option>
+                <option value="supervisor">👷 מפקח</option>
+                <option value="internal">📝 פנימי</option>
+              </select>
+              <textarea id="noteText" placeholder="כתוב הערה, החלטה, הנחיה מהשטח..."></textarea>
+              <button onclick="addNote()" style="background:var(--navy);color:white;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:'Heebo',sans-serif;font-weight:700;font-size:12px;">הוסף</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PROJ TASKS ── -->
+        <div class="proj-section" id="psection-tasks" style="display:none;">
+          <!-- Header row -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div class="proj-section-title" style="margin-bottom:0;">✅ משימות הפרויקט</div>
+            <button onclick="addProjTask()" style="background:var(--navy);color:white;border:none;padding:6px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Heebo',sans-serif;">+ משימה חדשה</button>
+          </div>
+
+          <!-- Stats -->
+          <div id="ptaskStats" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;"></div>
+
+          <!-- Filter bar -->
+          <div style="background:rgba(181,141,103,0.06);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+            <div>
+              <div style="font-size:9px;font-weight:800;color:var(--accent);margin-bottom:3px;">סטטוס</div>
+              <select id="ptaskFilterStatus" onchange="renderProjTasks()" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-family:'Heebo',sans-serif;font-size:11px;">
+                <option value="all">הכל</option>
+                <option value="active">פעילות</option>
+                <option value="done">בוצע</option>
+              </select>
+            </div>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:var(--accent);margin-bottom:3px;">בניין</div>
+              <select id="ptaskFilterBuilding" onchange="renderProjTasks()" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-family:'Heebo',sans-serif;font-size:11px;min-width:110px;">
+                <option value="all">כל הבניינים</option>
+              </select>
+            </div>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:var(--accent);margin-bottom:3px;">יועץ</div>
+              <select id="ptaskFilterCons" onchange="renderProjTasks()" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-family:'Heebo',sans-serif;font-size:11px;min-width:120px;">
+                <option value="all">כל היועצים</option>
+              </select>
+            </div>
+            <div>
+              <div style="font-size:9px;font-weight:800;color:var(--accent);margin-bottom:3px;">דחיפות</div>
+              <select id="ptaskFilterPrio" onchange="renderProjTasks()" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-family:'Heebo',sans-serif;font-size:11px;">
+                <option value="all">הכל</option>
+                <option value="דחוף">🔥 דחוף</option>
+                <option value="בינוני">בינוני</option>
+                <option value="רגיל">רגיל</option>
+              </select>
+            </div>
+            <div style="margin-right:auto;display:flex;gap:6px;">
+              <button onclick="resetPtaskFilters()" style="padding:5px 12px;background:#eee;color:#666;border:none;border-radius:6px;cursor:pointer;font-size:11px;font-family:'Heebo',sans-serif;">איפוס</button>
+            </div>
+          </div>
+
+          <!-- Add task inline form -->
+          <div id="ptaskForm" style="display:none; background:white; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px;">
+              <div style="flex:3;min-width:160px;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">תיאור משימה *</label>
+                <input type="text" id="ptaskDesc" placeholder="מה צריך לעשות?" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:'Heebo',sans-serif;outline:none;">
+              </div>
+              <div style="flex:1;min-width:80px;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">בניין</label>
+                <input type="text" id="ptaskBuilding" placeholder="מס׳ בניין..." style="width:100%;padding:7px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'Heebo',sans-serif;outline:none;">
+              </div>
+              <div style="flex:0.7;min-width:65px;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">דירה</label>
+                <input type="text" id="ptaskApt" placeholder="מס׳..." style="width:100%;padding:7px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'Heebo',sans-serif;outline:none;">
+              </div>
+              <div style="flex:0.8;min-width:80px;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">דחיפות</label>
+                <select id="ptaskPriority" style="width:100%;padding:7px 6px;border:1px solid var(--border);border-radius:6px;font-family:'Heebo',sans-serif;font-size:12px;">
+                  <option value="רגיל">רגיל</option>
+                  <option value="בינוני">בינוני</option>
+                  <option value="דחוף">דחוף 🔥</option>
+                </select>
+              </div>
+              <div style="flex:0.9;min-width:120px;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">תאריך יעד</label>
+                <input type="date" id="ptaskDate" style="width:100%;padding:7px 6px;border:1px solid var(--border);border-radius:6px;font-family:'Heebo',sans-serif;font-size:12px;">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+              <div style="flex:1.5;min-width:140px;position:relative;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">יועצים</label>
+                <div id="ptaskConsHeader" onclick="togglePtaskConsPopup()" style="padding:7px 10px;border:1px solid var(--border);background:#fafafa;border-radius:6px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Heebo',sans-serif;">
+                  <span id="ptaskConsLabel" style="font-size:11px;color:#666;">בחר יועצים...</span><span style="font-size:10px;">▼</span>
+                </div>
+                <div id="ptaskConsPopup" style="display:none;position:absolute;top:100%;right:0;left:0;background:white;border:1px solid var(--border);border-radius:6px;z-index:200;max-height:180px;overflow-y:auto;padding:8px;box-shadow:0 5px 15px rgba(0,0,0,0.1);"></div>
+              </div>
+              <div style="flex:2;min-width:160px;">
+                <label style="font-size:9px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;">הערות</label>
+                <input type="text" id="ptaskNotes" placeholder="הערה אופציונלית..." style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'Heebo',sans-serif;outline:none;">
+              </div>
+              <div style="display:flex;gap:6px;align-items:flex-end;padding-bottom:1px;">
+                <button onclick="saveProjTask()" style="background:var(--accent);color:var(--navy);border:none;padding:7px 16px;border-radius:6px;cursor:pointer;font-weight:800;font-size:12px;font-family:'Heebo',sans-serif;white-space:nowrap;">✔ הוסף</button>
+                <button onclick="cancelProjTask()" style="background:#eee;color:#666;border:none;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-family:'Heebo',sans-serif;">ביטול</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks table -->
+          <div style="background:white;border-radius:10px;border:1px solid var(--border);overflow:hidden;">
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:var(--navy);">
+                  <th style="padding:8px 10px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">תיאור משימה</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">בניין</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">דירה</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">יועצים</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">דחיפות</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">תאריך</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">הערות</th>
+                  <th style="padding:8px 8px;text-align:right;color:var(--accent);font-size:11px;font-weight:700;">סטטוס</th>
+                  <th style="padding:8px 6px;width:28px;"></th>
+                </tr>
+              </thead>
+              <tbody id="ptaskTableBody">
+                <tr><td colspan="9" style="padding:30px;text-align:center;color:#bbb;font-size:13px;">אין משימות — לחץ "+ משימה חדשה"</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ===== GLOBAL BRAND =====
+let brandName = localStorage.getItem('avivSuite_brand') || 'AVIV ARCHIDESIGN';
+function promptEditBrand() {
+  const n = prompt('שם המשרד:', brandName);
+  if (n) { brandName = n; localStorage.setItem('avivSuite_brand', n); document.getElementById('brandNameDisplay').innerText = n; }
+}
+
+// ===== APP SWITCHER =====
+let currentApp = 'tasks';
+function switchApp(app) {
+  currentApp = app;
+  document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + app).classList.add('active');
+  document.getElementById('nav-' + app).classList.add('active');
+}
+
+// ===== SMART IMPORT =====
+function openImportModal() { document.getElementById('importModal').classList.add('open'); }
+function closeImportModal() { document.getElementById('importModal').classList.remove('open'); }
+function triggerSmartImport() { document.getElementById('smartImportFile').click(); }
+function triggerImport(type) {
+  closeImportModal();
+  if (type === 'tasks') document.getElementById('tasksImportFile').click();
+  else document.getElementById('qtyImportFile').click();
+}
+
+function handleSmartImport(e) {
+  closeImportModal();
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      // Detection logic:
+      // Tasks backup has: { projects: [...], activeId, userLogo, consultants }
+      // Qty backup: single project { id, name, rooms: [...] } OR array of projects
+      if (data.projects && data.consultants !== undefined) {
+        // It's a tasks backup
+        tasksDB = data;
+        saveTasksDB();
+        switchApp('tasks');
+        alert('✅ גיבוי משימות נטען בהצלחה!');
+      } else if (data.rooms !== undefined || (Array.isArray(data) && data[0]?.rooms !== undefined)) {
+        // It's a qty backup (single project or array)
+        if (Array.isArray(data)) {
+          qtyProjects.push(...data);
+        } else {
+          qtyProjects.push(data);
+          currentQtyProjectId = data.id;
+        }
+        saveQtyDB();
+        switchApp('qty');
+        alert('✅ גיבוי כמויות נטען בהצלחה!');
+      } else {
+        alert('⚠️ לא ניתן לזהות את סוג הגיבוי. נסה לבחור את הסוג ידנית.');
+        openImportModal();
+      }
+    } catch(err) {
+      alert('שגיאה בקריאת הקובץ: ' + err.message);
+    }
+  };
+  reader.readAsText(e.target.files[0]);
+  e.target.value = '';
+}
+
+function handleTasksImport(e) {
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      tasksDB = JSON.parse(ev.target.result);
+      saveTasksDB();
+      switchApp('tasks');
+      alert('✅ גיבוי משימות נטען!');
+    } catch(err) { alert('שגיאה: ' + err.message); }
+  };
+  reader.readAsText(e.target.files[0]);
+  e.target.value = '';
+}
+
+function handleQtyImport(e) {
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (Array.isArray(data)) { qtyProjects.push(...data); }
+      else { qtyProjects.push(data); currentQtyProjectId = data.id; }
+      saveQtyDB();
+      switchApp('qty');
+      alert('✅ גיבוי כמויות נטען!');
+    } catch(err) { alert('שגיאה: ' + err.message); }
+  };
+  reader.readAsText(e.target.files[0]);
+  e.target.value = '';
+}
+
+function exportAll() {
+  const allData = { tasks: tasksDB, qty: qtyProjects, brand: brandName };
+  const blob = new Blob([JSON.stringify(allData)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'Aviv_ProSuite_Full_Backup.json'; a.click();
+}
+
+// ===================================================================
+// ===== TASKS APP =====
+// ===================================================================
+const TASKS_KEY = 'aviv_final_safe_storage';
+const DEFAULT_CONS = ["אדריכלות","קונסטרוקציה","אינסטלציה","חשמל","מיזוג","בטיחות","נוף","תנועה","מיגון","אקוסטיקה","נגישות","מעליות","איטום","אלומיניום","רישוי"];
+let tasksDB = JSON.parse(localStorage.getItem(TASKS_KEY)) || { projects: [], activeId: null, userLogo: 'Aviv Archidesign', consultants: DEFAULT_CONS };
+let currentTaskTab = 'active';
+
+function saveTasksDB() { localStorage.setItem(TASKS_KEY, JSON.stringify(tasksDB)); renderTasks(); if(window.fbSave) window.fbSave("tasksDB", tasksDB); }
+function editLogo() { const nl = prompt('שם המשרד:', tasksDB.userLogo); if(nl) { tasksDB.userLogo = nl; saveTasksDB(); } }
+function switchTaskTab(tab) {
+  currentTaskTab = tab;
+  document.getElementById('activeTabBtn').classList.toggle('active', tab==='active');
+  document.getElementById('archiveTabBtn').classList.toggle('active', tab==='archive');
+  document.getElementById('tasksInputSection').style.display = tab==='active' ? 'flex' : 'none';
+  renderTasks();
+}
+function toggleConsPopup() { const p = document.getElementById('consPopup'); p.style.display = p.style.display==='block' ? 'none' : 'block'; }
+window.onclick = function(e) { if(!e.target.closest('.cons-dropdown')) document.getElementById('consPopup').style.display='none'; };
+function updateConsLabel() {
+  const sel = Array.from(document.querySelectorAll('.cons-checkbox:checked')).map(cb=>cb.value);
+  document.getElementById('consLabel').innerText = sel.length > 0 ? sel.join(', ') : 'בחר...';
+}
+
+function renderTasks() {
+  document.getElementById('tasksLogoDisplay').innerText = tasksDB.userLogo;
+  document.getElementById('consPopup').innerHTML = tasksDB.consultants.map(c => `<label style="display:flex;align-items:center;gap:5px;font-size:11px;margin-bottom:5px;cursor:pointer;"><input type="checkbox" class="cons-checkbox" value="${c}" onchange="updateConsLabel()"> ${c}</label>`).join('');
+  document.getElementById('printMultiSelect').innerHTML = tasksDB.consultants.map(c => `<label style="display:flex;align-items:center;gap:5px;font-size:10px;background:white;padding:2px 6px;border-radius:4px;border:1px solid var(--line);cursor:pointer;"><input type="checkbox" class="print-filter-check" value="${c}"> ${c}</label>`).join('');
+  document.getElementById('taskProjectList').innerHTML = tasksDB.projects.map(p => `<div class="project-item-container ${p.id===tasksDB.activeId?'active':''}"><a href="#" class="project-item-link" onclick="setTasksActive(${p.id})">${p.name}</a><button class="edit-proj-btn no-print" onclick="editTaskProjectName(${p.id})">✏️</button></div>`).join('');
+  const active = tasksDB.projects.find(p=>p.id===tasksDB.activeId);
+  if (active) {
+    document.getElementById('tasksWorkspace').style.display = 'block';
+    document.getElementById('tasksEmpty').style.display = 'none';
+    document.getElementById('tasksProjectTitle').innerText = active.name + (currentTaskTab==='archive' ? ' - ארכיון' : '');
+    const bldgs = [...new Set(active.tasks.map(t=>t.building).filter(b=>b))].sort();
+    const fb = document.getElementById('filterBuilding');
+    fb.innerHTML = '<option value="all">כל הבניינים</option>' + bldgs.map(b=>`<option value="${b}">${b}</option>`).join('');
+    const tbody = document.getElementById('taskTableBody'); tbody.innerHTML = '';
+    let lastBldg = "";
+    active.tasks.sort((a,b)=>(a.building||"").localeCompare(b.building||""))
+      .filter(t=>currentTaskTab==='archive'?t.status==='done':t.status!=='done')
+      .forEach(t => {
+        if (t.building !== lastBldg) {
+          tbody.innerHTML += `<tr class="print-group-header is-selected-for-print"><td colspan="9">בניין: ${t.building||"ללא בניין"}</td></tr>`;
+          lastBldg = t.building;
+        }
+        tbody.innerHTML += `<tr class="task-row is-selected-for-print" data-bldg="${t.building||''}">
+          <td class="editable" onclick="inlineTaskEdit(this,${t.id},'desc')">${t.desc}</td>
+          <td class="editable" onclick="inlineTaskEdit(this,${t.id},'building')" style="color:var(--accent)">${t.building||'-'}</td>
+          <td class="editable" onclick="inlineTaskEdit(this,${t.id},'apt')">${t.apt||'-'}</td>
+          <td onclick="editTaskCons(${t.id})" class="editable" style="font-size:10px;color:#666;">${t.cons.join(', ')}</td>
+          <td><span class="prio-pill" style="background:${getTaskPrioColor(t.priority)};color:white" onclick="toggleTaskPrio(${t.id})">${t.priority||'רגיל'}</span></td>
+          <td class="editable" onclick="inlineTaskEdit(this,${t.id},'date','date')">${t.date}</td>
+          <td class="editable note-cell" title="${t.notes||''}" onclick="inlineTaskEdit(this,${t.id},'notes')">${t.notes||'-'}</td>
+          <td><select class="status-pill" style="background:${getTaskStatusColor(t.status)}" onchange="updateTaskStatus(${t.id},this.value)">
+            <option value="pending" ${t.status==='pending'?'selected':''}>טרם</option>
+            <option value="working" ${t.status==='working'?'selected':''}>עבודה</option>
+            <option value="done" ${t.status==='done'?'selected':''}>בוצע</option>
+          </select></td>
+          <td class="no-print"><button onclick="deleteTask(${t.id})" style="background:none;border:none;cursor:pointer;opacity:0.2;">🗑️</button></td>
+        </tr>`;
+      });
+    applyMultiFilter();
+  } else {
+    document.getElementById('tasksWorkspace').style.display = 'none';
+    document.getElementById('tasksEmpty').style.display = 'flex';
+  }
+}
+
+function getTaskPrioColor(p) { if(p==='דחוף') return 'var(--urgent)'; if(p==='בינוני') return 'var(--medium)'; return 'var(--normal)'; }
+function getTaskStatusColor(s) { return s==='done'?'#27ae60':(s==='working'?'#2980b9':'#f39c12'); }
+function toggleTaskPrio(tid) {
+  const t = tasksDB.projects.find(p=>p.id===tasksDB.activeId).tasks.find(task=>task.id===tid);
+  const cycle = {'רגיל':'בינוני','בינוני':'דחוף','דחוף':'רגיל'};
+  t.priority = cycle[t.priority||'רגיל']; saveTasksDB();
+}
+function applyMultiFilter() {
+  const selCons = Array.from(document.querySelectorAll('.print-filter-check:checked')).map(cb=>cb.value);
+  const selBldg = document.getElementById('filterBuilding').value;
+  document.querySelectorAll('.task-row').forEach(row => {
+    const consMatch = selCons.length===0 || selCons.some(s=>row.cells[3].innerText.includes(s));
+    const bldgMatch = selBldg==='all' || row.getAttribute('data-bldg')===selBldg;
+    if(consMatch&&bldgMatch){row.classList.add('is-selected-for-print');row.style.display='table-row';}
+    else{row.classList.remove('is-selected-for-print');row.style.display='none';}
+  });
+  document.querySelectorAll('.print-group-header').forEach(h=>{
+    const bn = h.innerText.replace('בניין: ','');
+    const sel = `[data-bldg="${bn==="ללא בניין"?"":bn}"]`;
+    const vis = Array.from(document.querySelectorAll('.task-row'+sel)).some(r=>r.style.display!=='none');
+    h.style.display = vis?'table-row':'none';
+  });
+}
+function resetFilter() {
+  document.querySelectorAll('.print-filter-check').forEach(cb=>cb.checked=false);
+  document.getElementById('filterBuilding').value='all'; renderTasks();
+}
+function inlineTaskEdit(el, tid, field, type='text') {
+  if(el.querySelector('input')) return;
+  const oldVal = el.innerText==='-'?'':el.innerText;
+  el.innerHTML = `<input type="${type}" class="edit-input" value="${oldVal}">`;
+  const input = el.querySelector('input'); input.focus();
+  input.onblur = ()=>{ tasksDB.projects.find(p=>p.id===tasksDB.activeId).tasks.find(t=>t.id===tid)[field]=input.value; saveTasksDB(); };
+  input.onkeydown = (e)=>{ if(e.key==='Enter') input.blur(); };
+}
+function editTaskCons(tid) {
+  const t = tasksDB.projects.find(p=>p.id===tasksDB.activeId).tasks.find(task=>task.id===tid);
+  const res = prompt('ערוך יועצים (מופרדים בפסיק):', t.cons.join(', '));
+  if(res!==null){t.cons=res.split(',').map(s=>s.trim()).filter(s=>s); saveTasksDB();}
+}
+function setTasksActive(id) { tasksDB.activeId=id; renderTasks(); }
+function editTaskProjectName(pid) {
+  const p = tasksDB.projects.find(proj=>proj.id===pid);
+  const newName = prompt('ערוך שם פרויקט:', p.name);
+  if(newName&&newName!==p.name){p.name=newName; saveTasksDB();}
+}
+function addTask() {
+  const desc = document.getElementById('taskDesc').value; if(!desc) return;
+  tasksDB.projects.find(p=>p.id===tasksDB.activeId).tasks.push({
+    id: Date.now(), desc,
+    building: document.getElementById('taskBuilding').value,
+    apt: document.getElementById('taskApt').value,
+    cons: Array.from(document.querySelectorAll('.cons-checkbox:checked')).map(cb=>cb.value),
+    priority: document.getElementById('taskPriority').value,
+    date: document.getElementById('targetDate').value || new Date().toISOString().split('T')[0],
+    notes: "", status: 'pending'
+  });
+  document.getElementById('taskDesc').value=''; document.getElementById('taskBuilding').value=''; document.getElementById('taskApt').value='';
+  document.querySelectorAll('.cons-checkbox').forEach(cb=>cb.checked=false); updateConsLabel(); saveTasksDB();
+}
+function updateTaskStatus(tid, val) { tasksDB.projects.find(p=>p.id===tasksDB.activeId).tasks.find(t=>t.id===tid).status=val; saveTasksDB(); }
+function deleteTask(tid) { if(confirm('מחק משימה?')){const a=tasksDB.projects.find(p=>p.id===tasksDB.activeId); a.tasks=a.tasks.filter(t=>t.id!==tid); saveTasksDB();} }
+function addTaskProject() { const n=document.getElementById('newProjName').value; if(n){tasksDB.projects.push({id:Date.now(),name:n,tasks:[]}); document.getElementById('newProjName').value=''; saveTasksDB();} }
+function manageConsultants() { const n=prompt('שם יועץ חדש:'); if(n){tasksDB.consultants.push(n); saveTasksDB();} }
+function exportTasksData() {
+  const blob=new Blob([JSON.stringify(tasksDB)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Aviv_Tasks_Backup.json'; a.click();
+}
+
+// ===================================================================
+// ===== QUANTITIES APP =====
+// ===================================================================
+const QTY_KEY = 'aviv_projects';
+const QTY_CUR_KEY = 'aviv_current_id';
+let qtyProjects = JSON.parse(localStorage.getItem(QTY_KEY)) || [{ id:'p1', name:'פרויקט חדש', clientName:'', clientPhone:'', clientAddr:'', supplier:'', rooms:[] }];
+let currentQtyProjectId = localStorage.getItem(QTY_CUR_KEY) || qtyProjects[0].id;
+let globalFilter = 'all';
+let tempImageURLs = {};
+
+const PRESETS = {"60/60":{w:60,h:60},"80/80":{w:80,h:80},"120/60":{w:120,h:60},"100/100":{w:100,h:100},"120/20":{w:120,h:20},"אחר":null};
+const TYPES = ["ריצוף","חיפוי","פרקט","פנל","כלים סניטריים"];
+const STATUSES = ["בתכנון","הוזמן","הגיע","בביצוע","סיום"];
+const ROOM_NAMES = ["סלון","מטבח","חדר רחצה כללי","חדר רחצה מאסטר","חדר רחצה ילדים","מרחב מוגן","מרתף 1","מרתף 2","מרתף 3","חדר הורים","חדר ילדים",'ממ"ד',"מרפסת","כללי","אחר..."];
+const SUPPLIERS = ["בחר ספק...","מודי","חזיבנק","אלוני","נגב","עוז קרמיקה","ויה ארקדיה","פרקש","דור וצורי","ענבל כהן","אחר..."];
+const SANITARY_OPTIONS = ["אסלה תלויה","אסלה מונובלוק","מכסה אסלה","מכל הדחה סמוי","לחצן למכל הדחה","ברז כיור רחצה","ברז מטבח","ברז קיר","אינטרפוץ 3 דרך","אינטרפוץ 4 דרך","ראש גשם","זרוע לראש גשם","מוט פינוק","מזלף דוש","צינור דוש","תעלת ניקוז","נקודת מים","כיור רחצה","כיור מטבח","ארון אמבטיה","מראה","מקלחון","אמבטיה","סיפון","ברז ניל","מתלה מגבת","מחזיק נייר"];
+
+function setGlobalFilter(val) { globalFilter=val; renderQty(); }
+function saveQtyDB() { localStorage.setItem(QTY_KEY,JSON.stringify(qtyProjects)); localStorage.setItem(QTY_CUR_KEY,currentQtyProjectId); renderQty(); if(window.fbSave) window.fbSave("qtyDB", {projects:qtyProjects,currentId:currentQtyProjectId}); }
+function createQtyItem() { return {type:"ריצוף",area:0,waste:15,material:"",preset:"60/60",tileW:60,tileH:60,status:"בתכנון",isPowerWall:false}; }
+function addNewRoom() { const p=qtyProjects.find(p=>p.id===currentQtyProjectId); if(p){p.rooms.push({id:Date.now(),name:"סלון",items:[createQtyItem()],images:[]}); saveQtyDB();} }
+
+function handleQtyFileUpload(roomId, event) {
+  const files = event.target.files;
+  if(!tempImageURLs[roomId]) tempImageURLs[roomId]=[];
+  Array.from(files).forEach(file => { tempImageURLs[roomId].push(URL.createObjectURL(file)); });
+  renderQty();
+}
+function deleteQtyImage(roomId, imgIdx) {
+  if(tempImageURLs[roomId]){URL.revokeObjectURL(tempImageURLs[roomId][imgIdx]); tempImageURLs[roomId].splice(imgIdx,1);}
+  renderQty();
+}
+
+function renderQty() {
+  const proj = qtyProjects.find(p=>p.id===currentQtyProjectId) || qtyProjects[0];
+  if(!proj) return;
+  document.getElementById('qtyProjectTabs').innerHTML = qtyProjects.map(p=>`<div class="qty-tab ${p.id===currentQtyProjectId?'active':''}" onclick="currentQtyProjectId='${p.id}';saveQtyDB()">${p.name}</div>`).join('');
+  document.getElementById('clientName').value=proj.clientName||'';
+  document.getElementById('clientPhone').value=proj.clientPhone||'';
+  document.getElementById('clientAddr').value=proj.clientAddr||'';
+  document.getElementById('mainSupplier').innerHTML=SUPPLIERS.map(s=>`<option ${proj.supplier===s?'selected':''}>${s}</option>`).join('');
+  const layout=document.getElementById('roomsLayout'); layout.innerHTML='';
+  const totalSummary={};
+  proj.rooms.forEach((room,roomIdx)=>{
+    const card=document.createElement('div'); card.className='qty-card';
+    const filteredItems=room.items.filter(item=>{
+      if(globalFilter==='all') return true;
+      if(globalFilter==='tiles') return item.type!=="כלים סניטריים";
+      if(globalFilter==='sanitary') return item.type==="כלים סניטריים";
+      return true;
+    });
+    let screenHtml=filteredItems.map((item)=>{
+      const isSan=item.type==="כלים סניטריים"; const isPanel=item.type==="פנל";
+      const realIdx=room.items.indexOf(item);
+      const totalArea=(item.area*(1+item.waste/100));
+      const unit=isPanel?'מ"א':(isSan?"יח'":'מ"ר');
+      const commonStart=`<div class="move-controls no-print" style="display:flex;flex-direction:column;gap:2px;"><button onclick="moveQtyItem(${room.id},${realIdx},-1)">▲</button><button onclick="moveQtyItem(${room.id},${realIdx},1)">▼</button></div><div><span class="label-mini">סוג</span><select onchange="updateQtyItem(${room.id},${realIdx},'type',this.value)">${TYPES.map(t=>`<option ${item.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div><span class="label-mini">${unit}</span><input type="number" value="${item.area}" onchange="updateQtyItem(${room.id},${realIdx},'area',this.value)"></div>`;
+      if(isSan){return `<div class="item-row row-sanitary">${commonStart}<div><span class="label-mini">תיאור</span><select onchange="updateQtyItem(${room.id},${realIdx},'material',this.value)"><option value="">בחר פריט...</option>${SANITARY_OPTIONS.map(o=>`<option ${item.material===o?'selected':''}>${o}</option>`).join('')}</select></div><div><span class="label-mini">להזמנה</span><div class="highlight-box">${item.area} יח'</div></div><div class="no-print"><span class="label-mini">סטטוס</span><select onchange="updateQtyItem(${room.id},${realIdx},'status',this.value)">${STATUSES.map(s=>`<option ${item.status===s?'selected':''}>${s}</option>`).join('')}</select></div><button class="btn btn-danger no-print" onclick="removeQtyItem(${room.id},${realIdx})">✕</button></div>`;}
+      return `<div class="item-row row-tiles">${commonStart}<div><span class="label-mini">פחת %</span><input type="number" value="${item.waste}" onchange="updateQtyItem(${room.id},${realIdx},'waste',this.value)"></div><div><span class="label-mini">תיאור פריט</span><input type="text" value="${item.material}" onchange="updateQtyItem(${room.id},${realIdx},'material',this.value)"></div><div style="text-align:center;"><span class="label-mini">קיר כוח?</span><input type="checkbox" ${item.isPowerWall?'checked':''} onchange="updateQtyItem(${room.id},${realIdx},'isPowerWall',this.checked)" style="width:18px;height:18px;"></div><div><span class="label-mini">להזמנה</span><div class="highlight-box">${totalArea.toFixed(2)} ${unit}</div></div><div class="no-print"><span class="label-mini">מידה</span><select onchange="updateQtyItem(${room.id},${realIdx},'preset',this.value)">${Object.keys(PRESETS).map(p=>`<option ${item.preset===p?'selected':''}>${p}</option>`).join('')}</select></div><div><span class="label-mini">רוחב</span><input type="number" value="${item.tileW}" onchange="updateQtyItem(${room.id},${realIdx},'tileW',this.value)"></div><div><span class="label-mini">אורך</span><input type="number" value="${item.tileH}" onchange="updateQtyItem(${room.id},${realIdx},'tileH',this.value)"></div><div><span class="label-mini">אריחים</span><div class="highlight-box" style="background:#eee;min-height:auto;">${isPanel?'---':(Math.ceil(totalArea/((item.tileW*item.tileH)/10000))||0)}</div></div><div><span class="label-mini">סטטוס</span><select onchange="updateQtyItem(${room.id},${realIdx},'status',this.value)">${STATUSES.map(s=>`<option ${item.status===s?'selected':''}>${s}</option>`).join('')}</select></div><button class="btn btn-danger no-print" onclick="removeQtyItem(${room.id},${realIdx})">✕</button></div>`;
+    }).join('');
+    let tableRows=room.items.map(item=>{
+      const isSan=item.type==="כלים סניטריים"; const isPanel=item.type==="פנל";
+      const total=isSan?item.area:(item.area*(1+item.waste/100)).toFixed(2);
+      const unit=isPanel?'מ"א':(isSan?"יח'":'מ"ר');
+      const key=`${item.type} - ${item.material||"ללא תיאור"}`;
+      if(!totalSummary[key]) totalSummary[key]={area:0,type:item.type};
+      totalSummary[key].area+=parseFloat(total);
+      const desc=item.isPowerWall?`<b style="font-size:11px;text-decoration:underline;">קיר כוח</b> - ${item.material||''}`:item.material||'';
+      if(isSan){return `<tr><td>${item.status||''}</td><td>${item.type}</td><td>${item.area}</td><td>${desc}</td><td colspan="2">---</td><td><span class="print-box">${item.area} יח'</span></td></tr>`;}
+      return `<tr><td>${item.status||''}</td><td>${item.type}</td><td>${item.area}</td><td>${desc}</td><td>${item.waste}%</td><td>${item.tileW}/${item.tileH}</td><td><span class="print-box">${total} ${unit}</span></td></tr>`;
+    }).join('');
+    const roomImages=tempImageURLs[room.id]||[];
+    const galleryHtml=roomImages.map((img,i)=>`<div class="thumb-container"><button class="btn-del-img" onclick="deleteQtyImage(${room.id},${i})">✕</button><img src="${img}"></div>`).join('');
+    card.innerHTML=`
+      <div class="room-print-header"><div><div class="company-brand">${brandName}</div><div class="company-contact">058-7006008 | WWW.AVIVARCHIDESIGN.CO.IL</div></div><div style="text-align:right;font-weight:bold;">פרויקט: ${proj.name}</div></div>
+      ${roomIdx===0?`<div class="project-info-print"><strong>לקוח:</strong> ${proj.clientName||'---'} | <strong>טלפון:</strong> ${proj.clientPhone||'---'} | <strong>כתובת:</strong> ${proj.clientAddr||'---'}<br><strong>ספק:</strong> ${proj.supplier||'---'}</div>`:''}
+      <div class="qty-card-header no-print"><select onchange="updateRoomName(${room.id},this.value)">${ROOM_NAMES.map(n=>`<option ${room.name===n?'selected':''}>${n}</option>`).join('')}${!ROOM_NAMES.includes(room.name)?`<option selected>${room.name}</option>`:''}</select><div class="upload-section no-print"><input type="file" multiple accept="image/*" id="file-${room.id}" style="display:none" onchange="handleQtyFileUpload(${room.id},event)"><button class="btn btn-accent" onclick="document.getElementById('file-${room.id}').click()">📁 צרף תמונה</button></div><div><button class="btn btn-primary" onclick="duplicateQtyRoom(${room.id})">👯</button><button class="btn btn-danger" onclick="removeQtyRoom(${room.id})">✕</button></div></div>
+      <div class="qty-card-header print-only"><div class="room-name-box">${room.name}</div></div>
+      <div class="no-print">${screenHtml}<div style="padding:5px;text-align:center;"><button class="btn btn-primary" style="width:100%" onclick="addQtyItem(${room.id})">+ הוסף פריט</button></div></div>
+      <table class="print-table print-only"><thead><tr><th>סטטוס</th><th>סוג</th><th>נטו</th><th>תיאור פריט</th><th>פחת</th><th>מידה</th><th>להזמנה</th></tr></thead><tbody>${tableRows}</tbody></table>
+      ${roomImages.length>0?`<div class="room-gallery">${galleryHtml}</div>`:''}`;
+    layout.appendChild(card);
+  });
+  const sumHtml=Object.entries(totalSummary).map(([k,v])=>`<div style="border-bottom:1px solid #eee;padding:4px 0;font-size:12px;"><strong>${k}</strong>: ${v.area.toFixed(2)}</div>`).join('');
+  document.getElementById('summaryBox').innerHTML=sumHtml||'---';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('filter-'+globalFilter).classList.add('active');
+}
+
+function updateQtyItem(rid,idx,f,v){
+  const item=qtyProjects.find(p=>p.id===currentQtyProjectId).rooms.find(r=>r.id===rid).items[idx];
+  if(f==='preset'){item.preset=v;if(PRESETS[v]){item.tileW=PRESETS[v].w;item.tileH=PRESETS[v].h;}}
+  else{item[f]=(f==='isPowerWall')?v:(['area','waste','tileW','tileH'].includes(f)?parseFloat(v)||0:v);}
+  saveQtyDB();
+}
+function moveQtyItem(rid,idx,dir){const r=qtyProjects.find(p=>p.id===currentQtyProjectId).rooms.find(r=>r.id===rid);if(idx+dir>=0&&idx+dir<r.items.length){[r.items[idx],r.items[idx+dir]]=[r.items[idx+dir],r.items[idx]];saveQtyDB();}}
+function updateRoomName(id,v){const r=qtyProjects.find(p=>p.id===currentQtyProjectId).rooms.find(r=>r.id===id);if(v==="אחר...")r.name=prompt("שם חדר:")||r.name;else r.name=v;saveQtyDB();}
+function removeQtyRoom(id){if(confirm("מחק חדר?")){const p=qtyProjects.find(p=>p.id===currentQtyProjectId);p.rooms=p.rooms.filter(r=>r.id!==id);saveQtyDB();}}
+function removeQtyItem(rid,idx){qtyProjects.find(p=>p.id===currentQtyProjectId).rooms.find(r=>r.id===rid).items.splice(idx,1);saveQtyDB();}
+function duplicateQtyRoom(id){const p=qtyProjects.find(p=>p.id===currentQtyProjectId);const r=p.rooms.find(r=>r.id===id);p.rooms.push({...JSON.parse(JSON.stringify(r)),id:Date.now()});saveQtyDB();}
+function addQtyItem(rid){qtyProjects.find(p=>p.id===currentQtyProjectId).rooms.find(r=>r.id===rid).items.push(createQtyItem());saveQtyDB();}
+function updateQtyProjectField(f,v){qtyProjects.find(p=>p.id===currentQtyProjectId)[f]=v;localStorage.setItem(QTY_KEY,JSON.stringify(qtyProjects));}
+function createNewQtyProject(){const n=prompt("שם פרויקט:");if(n){const id='p'+Date.now();qtyProjects.push({id,name:n,clientName:'',clientPhone:'',clientAddr:'',supplier:'',rooms:[]});currentQtyProjectId=id;saveQtyDB();}}
+function exportCurrentQtyProject(){const p=qtyProjects.find(p=>p.id===currentQtyProjectId);const blob=new Blob([JSON.stringify(p)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${p.name}.json`;a.click();}
+
+function printQtyProject() {
+  const proj = qtyProjects.find(p => p.id === currentQtyProjectId);
+  if (!proj || !proj.rooms || proj.rooms.length === 0) { alert('אין חדרים להדפסה'); return; }
+
+  const GOLD  = '#c8a96e';
+  const NAVY  = '#1a2b3c';
+  const brand = brandName || 'AVIV ARCHIDESIGN';
+  const phone = '058-7006008';
+  const web   = 'WWW.AVIVARCHIDESIGN.CO.IL | ' + phone;
+
+  // Use current screen filter
+  const activeFilter = globalFilter; // 'all' | 'tiles' | 'sanitary'
+  const filterLabel  = activeFilter === 'tiles' ? 'ריצוף וחיפוי בלבד' : activeFilter === 'sanitary' ? 'כלים סניטריים בלבד' : '';
+
+  function itemMatchesFilter(item) {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'tiles')    return item.type !== 'כלים סניטריים';
+    if (activeFilter === 'sanitary') return item.type === 'כלים סניטריים';
+    return true;
+  }
+
+  let pagesHtml = '';
+  let pageNum = 0;
+  const totalRooms = proj.rooms.filter(room => room.items.some(itemMatchesFilter)).length;
+
+  proj.rooms.forEach((room) => {
+    // Only include rooms that have at least one matching item
+    const visibleItems = room.items.filter(itemMatchesFilter);
+    if (visibleItems.length === 0) return;
+
+    pageNum++;
+
+    /* ── Table rows ── */
+    let rows = '';
+    visibleItems.forEach(item => {
+      const isSan   = item.type === 'כלים סניטריים';
+      const isPanel = item.type === 'פנל';
+      const net     = isSan ? item.area : (item.area * (1 + (item.waste||0) / 100)).toFixed(2);
+      const unit    = isPanel ? 'מ"א' : (isSan ? "יח'" : 'מ"ר');
+      const size    = (isSan || isPanel) ? '---' : `${item.tileW}/${item.tileH}`;
+      const waste   = isSan ? '---' : `${item.waste||0}%`;
+      const desc    = item.isPowerWall
+        ? `<span style="font-weight:800;text-decoration:underline;">קיר כוח</span> - ${item.material||''}`
+        : (item.material || '');
+
+      rows += `<tr>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;font-size:10px;">${item.status||''}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;font-size:10px;">${item.type}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;text-align:center;font-size:10px;">${item.area}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;font-size:10px;">${desc}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;text-align:center;font-size:10px;">${waste}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;text-align:center;font-size:10px;">${size}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #d8d8d8;text-align:right;font-size:10px;">
+          <span style="display:inline-block;border:1.5px solid #111;padding:3px 10px;font-weight:700;font-size:10px;min-width:64px;text-align:center;">${net}&nbsp;${unit}</span>
+        </td>
+      </tr>`;
+    });
+
+    /* ── Images ── */
+    const imgs = tempImageURLs[room.id] || [];
+    let imgsHtml = '';
+    if (imgs.length > 0) {
+      const imgItems = imgs.map(src =>
+        `<div style="width:calc(50% - 5px);border:1px solid #ccc;overflow:hidden;break-inside:avoid;">
+           <img src="${src}" style="width:100%;height:190px;object-fit:cover;display:block;">
+         </div>`
+      ).join('');
+      imgsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;">${imgItems}</div>`;
+    }
+
+    /* ── Project info box (first page only) ── */
+    let clientBox = '';
+    if (pageNum === 1) {
+      clientBox = `
+        <table style="width:100%;border-collapse:collapse;border:1px solid #c8c8c8;margin-bottom:12px;font-size:10px;">
+          <tr>
+            <td style="padding:5px 10px;border-left:1px solid #ddd;"><strong>לקוח:</strong> ${proj.clientName||'---'}</td>
+            <td style="padding:5px 10px;border-left:1px solid #ddd;"><strong>טלפון:</strong> ${proj.clientPhone||'---'}</td>
+            <td style="padding:5px 10px;border-left:1px solid #ddd;"><strong>כתובת:</strong> ${proj.clientAddr||'---'}</td>
+            <td style="padding:5px 10px;"><strong>ספק:</strong> ${proj.supplier||'---'}</td>
+          </tr>
+        </table>`;
+    }
+
+    /* ── Filter badge ── */
+    const filterBadge = filterLabel
+      ? `<div style="display:inline-block;background:#1a2b3c;color:#c8a96e;padding:2px 10px;border-radius:3px;font-size:9px;font-weight:700;margin-bottom:8px;">🔍 ${filterLabel}</div>`
+      : '';
+
+    pagesHtml += `
+<div class="page">
+  <!-- HEADER -->
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:6px;margin-bottom:8px;border-bottom:2.5px solid ${GOLD};">
+    <div style="font-size:9px;color:#666;line-height:1.7;text-align:left;">${web}</div>
+    <div style="text-align:right;">
+      <div style="font-size:20px;font-weight:900;color:${NAVY};letter-spacing:2px;line-height:1;">${brand}</div>
+      <div style="font-size:9px;font-weight:600;color:#555;margin-top:1px;">פרויקט: ${proj.name} &nbsp;|&nbsp; עמוד ${pageNum} מתוך ${totalRooms}</div>
+    </div>
+  </div>
+
+  ${clientBox}
+  ${filterBadge}
+
+  <!-- ROOM NAME BOX -->
+  <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+    <div style="font-size:22px;font-weight:800;border:2px solid #111;padding:6px 32px;background:#f2f2f2;min-width:220px;text-align:center;letter-spacing:0.5px;">${room.name}</div>
+  </div>
+
+  <!-- TABLE -->
+  <table style="width:100%;border-collapse:collapse;font-family:'Heebo',Arial,sans-serif;direction:rtl;">
+    <thead>
+      <tr style="border-bottom:2px solid #111;">
+        <th style="text-align:right;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;white-space:nowrap;">סטטוס</th>
+        <th style="text-align:right;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;white-space:nowrap;">סוג</th>
+        <th style="text-align:center;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;white-space:nowrap;">נטו</th>
+        <th style="text-align:right;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;width:35%;">תיאור פריט</th>
+        <th style="text-align:center;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;white-space:nowrap;">פחת</th>
+        <th style="text-align:center;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;white-space:nowrap;">מידה</th>
+        <th style="text-align:center;padding:5px 8px;font-size:9px;font-weight:800;text-decoration:underline;vertical-align:bottom;white-space:nowrap;">להזמנה</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>
+
+  ${imgsHtml}
+</div>`;
+  });
+
+  if (!pagesHtml) {
+    alert('אין פריטים מתאימים לסינון הנוכחי');
+    return;
+  }
+
+  /* ── Open print window ── */
+  const win = window.open('', '_blank');
+  if (!win) { alert('יש לאפשר פתיחת חלונות קופצים בדפדפן'); return; }
+
+  const filterTitle = filterLabel ? ` — ${filterLabel}` : '';
+
+  win.document.write(`<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>${brand} | כמויות | ${proj.name}${filterTitle}</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Heebo',Arial,sans-serif;background:#e0e0e0;direction:rtl;color:#111;}
+.page{width:210mm;min-height:297mm;padding:14mm 13mm 10mm 14mm;background:white;margin:0 auto 20px;page-break-after:always;position:relative;}
+.page:last-child{page-break-after:auto;margin-bottom:80px;}
+table{border-collapse:collapse;width:100%;}
+.pbar{position:fixed;top:0;left:0;right:0;height:48px;background:#1a2b3c;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:999;font-family:'Heebo',Arial,sans-serif;}
+.pbar-title{color:#c8a96e;font-weight:700;font-size:13px;}
+.pbar-filter{background:rgba(200,169,110,0.2);color:#c8a96e;padding:3px 10px;border-radius:3px;font-size:11px;font-weight:600;margin-right:12px;}
+.pbar-btn{background:#c8a96e;color:#1a2b3c;border:none;padding:8px 22px;border-radius:4px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Heebo',Arial,sans-serif;}
+.pbar-btn:hover{background:#d4b97c;}
+body{padding-top:60px;}
+@page{size:A4 portrait;margin:0;}
+@media print{body{background:white;padding:0;}.pbar{display:none;}.page{margin:0;width:100%;padding:12mm 12mm 8mm 13mm;}.page:last-child{page-break-after:auto;}}
+</style>
+</head>
+<body>
+<div class="pbar">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span class="pbar-title">${brand} | ${proj.name}</span>
+    ${filterLabel ? `<span class="pbar-filter">🔍 ${filterLabel}</span>` : ''}
+  </div>
+  <button class="pbar-btn" onclick="window.print()">🖨️ הדפסה / שמור PDF</button>
+</div>
+${pagesHtml}
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCrVYbyL-U6UMSzj83v3C7nIP-OadkV9Cw",
+  authDomain: "project-manager-57405.firebaseapp.com",
+  databaseURL: "https://project-manager-57405-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "project-manager-57405",
+  storageBucket: "project-manager-57405.firebasestorage.app",
+  messagingSenderId: "505727282049",
+  appId: "1:505727282049:web:2dba8becdde7bb68e45680"
+});
+const rtdb = firebase.database();
+
+function setSyncStatus(s) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.innerText = s==='ok'?'☁️ מסונכרן':s==='syncing'?'🔄 שומר...':'❌ שגיאה';
+  el.style.color = s==='ok'?'#27ae60':s==='syncing'?'#c8a96e':'#e74c3c';
+}
+
+window.fbSave = function(key, data) {
+  setSyncStatus('syncing');
+  rtdb.ref(key).set({data: JSON.stringify(data)})
+    .then(()=>setSyncStatus('ok'))
+    .catch(e=>{console.error(e);setSyncStatus('error');});
+};
+
+window.addEventListener('load', function() {
+  setSyncStatus('syncing');
+  rtdb.ref('/').once('value').then(function(snap) {
+    const val = snap.val() || {};
+
+    if (val.tasksDB && val.tasksDB.data) {
+      const f = JSON.parse(val.tasksDB.data);
+      Object.keys(tasksDB).forEach(k => delete tasksDB[k]);
+      Object.assign(tasksDB, f);
+      localStorage.setItem('aviv_final_safe_storage', val.tasksDB.data);
+      renderTasks();
+    }
+    if (val.projMgmtDB && val.projMgmtDB.data) {
+      const f = JSON.parse(val.projMgmtDB.data);
+      Object.keys(projMgmtDB).forEach(k => delete projMgmtDB[k]);
+      Object.assign(projMgmtDB, f);
+      localStorage.setItem('aviv_proj_mgmt', val.projMgmtDB.data);
+      renderProjMgmt();
+    }
+    if (val.qtyDB && val.qtyDB.data) {
+      const q = JSON.parse(val.qtyDB.data);
+      qtyProjects.length = 0;
+      q.projects.forEach(p => qtyProjects.push(p));
+      currentQtyProjectId = q.currentId;
+      renderQty();
+    }
+    if (val.brand && val.brand.name) {
+      brandName = val.brand.name;
+      localStorage.setItem('avivSuite_brand', val.brand.name);
+      const el = document.getElementById('brandNameDisplay');
+      if (el) el.innerText = val.brand.name;
+    }
+
+    setSyncStatus('ok');
+
+    // Real-time listeners
+    rtdb.ref('tasksDB').on('value', function(snap) {
+      if (!snap.exists()) return;
+      const f = JSON.parse(snap.val().data);
+      if (JSON.stringify(f) === JSON.stringify(tasksDB)) return;
+      Object.keys(tasksDB).forEach(k => delete tasksDB[k]);
+      Object.assign(tasksDB, f);
+      renderTasks();
+    });
+    rtdb.ref('projMgmtDB').on('value', function(snap) {
+      if (!snap.exists()) return;
+      const f = JSON.parse(snap.val().data);
+      if (JSON.stringify(f) === JSON.stringify(projMgmtDB)) return;
+      Object.keys(projMgmtDB).forEach(k => delete projMgmtDB[k]);
+      Object.assign(projMgmtDB, f);
+      renderProjMgmt();
+    });
+
+  }).catch(e => { console.error(e); setSyncStatus('error'); });
+});
+</script>
+</body>
+</html>`);
+  win.document.close();
+}
+
+// Init
+renderTasks();
+renderQty();
+document.getElementById('brandNameDisplay').innerText = brandName;
+
+// ===================================================================
+// ===== PROJECT MANAGEMENT APP =====
+// ===================================================================
+const PROJ_MGMT_KEY = 'aviv_proj_mgmt';
+
+// ── Default work stages ──
+const ALL_WORK_STAGES = [
+  {id:'s01',phase:'א׳ – ברור צרכים',name:'פגישת הכרה וברור תוכנית',desc:'ישיבה ראשונה עם הלקוח, הבנת צרכים, חזון, תקציב ולוח זמנים',types:['renovation','interior','permit','extension']},
+  {id:'s02',phase:'א׳ – ברור צרכים',name:'סיור בנכס ומדידות',desc:'ביצוע מדידות מדויקות של הנכס, תיעוד מצב קיים',types:['renovation','interior','permit','extension']},
+  {id:'s03',phase:'א׳ – ברור צרכים',name:'תוכנית מצב קיים',desc:'שרטוט תוכנית מדידה ומצב קיים מתועד',types:['renovation','permit','extension']},
+  {id:'s04',phase:'ב׳ – תכנון סכמטי',name:'הצעת מחיר וחוזה',desc:'הכנת הצעת מחיר מפורטת, חתימה על הסכם שכר טרחה',types:['renovation','interior','permit','extension']},
+  {id:'s05',phase:'ב׳ – תכנון סכמטי',name:'סקיצות ראשוניות',desc:'פיתוח 2-3 חלופות תכנוניות, בחינת רעיונות מרחביים',types:['renovation','interior','permit','extension']},
+  {id:'s06',phase:'ב׳ – תכנון סכמטי',name:'תוכנית מוצעת לאישור',desc:'פיתוח תוכנית מוסכמת על בסיס הסקיצות שאושרו',types:['renovation','interior','permit','extension']},
+  {id:'s07',phase:'ב׳ – תכנון סכמטי',name:'הדמיות 3D',desc:'הכנת הדמיות 3D לצורך הצגה ואישור לקוח',types:['renovation','interior','permit','extension']},
+  {id:'s08',phase:'ג׳ – תכנון מפורט',name:'תוכניות ביצוע – ארכיטקטורה',desc:'תוכניות ביצוע מלאה: קומה, חתכים, חזיתות',types:['renovation','permit','extension']},
+  {id:'s09',phase:'ג׳ – תכנון מפורט',name:'תוכניות ריצוף וחיפוי',desc:'פיתוח תוכניות ריצוף, חיפוי קירות',types:['renovation','interior']},
+  {id:'s10',phase:'ג׳ – תכנון מפורט',name:'תוכניות נגרות ומטבח',desc:'שרטוט ארונות, ריהוט מובנה, מטבח',types:['renovation','interior']},
+  {id:'s11',phase:'ג׳ – תכנון מפורט',name:'תוכניות תאורה וחשמל',desc:'תכנון תאורה, פריסת נקודות חשמל',types:['renovation','interior','permit','extension']},
+  {id:'s12',phase:'ג׳ – תכנון מפורט',name:'ספציפיקציות וכמויות',desc:'הכנת רשימת כמויות, מפרט חומרים',types:['renovation','interior','permit','extension']},
+  {id:'s13',phase:'ד׳ – רישוי',name:'תיק מדידה מוסמך',desc:'הכנת תיק מדידה ע"י מודד מוסמך לצורך היתר',types:['permit','extension']},
+  {id:'s14',phase:'ד׳ – רישוי',name:'תוכניות להיתר',desc:'הכנת תוכניות רשמיות להגשה לרשות',types:['permit','extension']},
+  {id:'s15',phase:'ד׳ – רישוי',name:'הגשה לרשות המקומית',desc:'הגשת תיק ההיתר לרשות, מעקב',types:['permit','extension']},
+  {id:'s16',phase:'ד׳ – רישוי',name:'תיאום יועצים',desc:'תיאום תוכניות עם קונסטרוקטור, מיזוג ואחרים',types:['permit','extension']},
+  {id:'s17',phase:'ד׳ – רישוי',name:'קבלת היתר הבנייה',desc:'קבלת היתר הבנייה החתום מהרשות',types:['permit','extension']},
+  {id:'s18',phase:'ה׳ – מכרז קבלן',name:'הכנת מסמכי מכרז',desc:'הכנת חוברת מכרז, כמויות ומפרט טכני',types:['renovation','permit','extension']},
+  {id:'s19',phase:'ה׳ – מכרז קבלן',name:'פגישות עם קבלנים',desc:'פגישות הסבר עם קבלנים מציעים, סיורי נכס',types:['renovation','permit','extension']},
+  {id:'s20',phase:'ה׳ – מכרז קבלן',name:'ניתוח הצעות ובחירת קבלן',desc:'השוואת הצעות, ניתוח ועזרה ללקוח',types:['renovation','permit','extension']},
+  {id:'s21',phase:'ו׳ – ביצוע ופיקוח',name:'ישיבת פתיחת אתר',desc:'ישיבת קיק-אוף עם קבלן, מפקח ולקוח',types:['renovation','interior','permit','extension']},
+  {id:'s22',phase:'ו׳ – ביצוע ופיקוח',name:'ביקורי אתר שבועיים',desc:'ביקורי פיקוח שוטפים, זיהוי סטיות',types:['renovation','interior','permit','extension']},
+  {id:'s23',phase:'ו׳ – ביצוע ופיקוח',name:'אישור חשבונות קבלן',desc:'בחינה ואישור חשבונות הקבלן לתשלום',types:['renovation','permit','extension']},
+  {id:'s24',phase:'ו׳ – ביצוע ופיקוח',name:'פתרון בעיות שטח',desc:'מתן הנחיות לפתרון בעיות טכניות',types:['renovation','interior','permit','extension']},
+  {id:'s25',phase:'ו׳ – ביצוע ופיקוח',name:'ניהול שינויים (Change Orders)',desc:'רישום ואישור כל שינוי מהחוזה',types:['renovation','permit','extension']},
+  {id:'s26',phase:'ז׳ – סיום ומסירה',name:'בדיקת ליקויים (פנצ׳ ליסט)',desc:'סיור מסירה, תיעוד ליקויים ומעקב תיקון',types:['renovation','interior','permit','extension']},
+  {id:'s27',phase:'ז׳ – סיום ומסירה',name:'אישור אכלוס / טופס 4',desc:'תיאום קבלת טופס 4 מהרשות',types:['permit','extension']},
+  {id:'s28',phase:'ז׳ – סיום ומסירה',name:'מסירת תיק בניין ו-as-built',desc:'מסירת כלל מסמכי הפרויקט',types:['renovation','permit','extension']},
+  {id:'s29',phase:'ז׳ – סיום ומסירה',name:'צילום הפרויקט',desc:'הזמנת צלם מקצועי לתיק עבודות',types:['renovation','interior','permit','extension']},
+];
+
+const TYPE_STAGES = {
+  renovation:['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','s12','s18','s19','s20','s21','s22','s23','s24','s25','s26','s28','s29'],
+  interior:  ['s01','s02','s04','s05','s06','s07','s09','s10','s11','s12','s21','s22','s24','s26','s29'],
+  permit:    ['s01','s02','s03','s04','s05','s06','s07','s08','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22','s23','s24','s25','s26','s27','s28','s29'],
+  extension: ['s01','s02','s03','s04','s05','s06','s07','s08','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22','s23','s24','s25','s26','s27','s28','s29'],
+};
+
+const DEFAULT_PAYMENT_STAGES = [
+  {id:1,name:'תשלום פתיחה – חתימת חוזה',pct:10,dueDate:'',status:'pending',receivedDate:''},
+  {id:2,name:'אישור תוכנית מוסכמת',pct:15,dueDate:'',status:'pending',receivedDate:''},
+  {id:3,name:'הגשת תוכניות ביצוע',pct:25,dueDate:'',status:'pending',receivedDate:''},
+  {id:4,name:'קבלת היתר / פתיחת אתר',pct:15,dueDate:'',status:'pending',receivedDate:''},
+  {id:5,name:'אמצע ביצוע',pct:20,dueDate:'',status:'pending',receivedDate:''},
+  {id:6,name:'מסירת הפרויקט',pct:15,dueDate:'',status:'pending',receivedDate:''},
+];
+
+// Contact role definitions
+const CONTACT_ROLES = {
+  client:     {label:'לקוח',     icon:'🏠', color:'#2980b9', fields:[{k:'name',lbl:'שם'},{k:'phone',lbl:'טלפון'},{k:'email',lbl:'מייל'},{k:'addr',lbl:'כתובת'}]},
+  contractor: {label:'קבלן מבצע', icon:'🔨', color:'#e74c3c', fields:[{k:'name',lbl:'שם / חברה'},{k:'phone',lbl:'טלפון'},{k:'email',lbl:'מייל'},{k:'spec',lbl:'מומחיות'}]},
+  supervisor: {label:'מפקח / מנהל פרויקט', icon:'👷', color:'#27ae60', fields:[{k:'name',lbl:'שם'},{k:'phone',lbl:'טלפון'},{k:'email',lbl:'מייל'},{k:'company',lbl:'חברה'}]},
+  sub:        {label:'קבלן משנה / ספק', icon:'⚡', color:'#9b59b6', fields:[{k:'name',lbl:'שם / חברה'},{k:'phone',lbl:'טלפון'},{k:'spec',lbl:'תחום'},{k:'notes',lbl:'הערות'}]},
+};
+
+let projMgmtDB = JSON.parse(localStorage.getItem(PROJ_MGMT_KEY)) || {projects:[], activeProjId:null};
+let currentProjSection = 'contacts';
+let ganttViewMode = 'gantt';
+let expandedContactIds = new Set(); // which contacts are open
+
+function saveProjMgmt() { localStorage.setItem(PROJ_MGMT_KEY, JSON.stringify(projMgmtDB)); renderProjMgmt(); if(window.fbSave) window.fbSave("projMgmtDB", projMgmtDB); }
+function getActiveProj() { return projMgmtDB.projects.find(p=>p.id===projMgmtDB.activeProjId); }
+
+function migrateContacts(proj) {
+  // Convert old contacts object → new contacts array if needed
+  if (!proj.contactsList) {
+    proj.contactsList = [];
+    const old = proj.contacts || {};
+    ['client','contractor','supervisor','sub'].forEach(role => {
+      const c = old[role] || {};
+      const hasData = Object.values(c).some(v => v && v !== '');
+      if (hasData || role === 'client') {
+        const roleDef = CONTACT_ROLES[role];
+        const fields = {};
+        roleDef.fields.forEach(f => { fields[f.k] = c[f.k] || ''; });
+        (c._extra||[]).forEach(ex => { fields['_'+ex.label] = ex.value||''; });
+        proj.contactsList.push({
+          id: 'c_'+role+'_'+Date.now(),
+          role, label: roleDef.label, icon: roleDef.icon, color: roleDef.color,
+          fields, extra: c._extra||[]
+        });
+      }
+    });
+  }
+  return proj;
+}
+
+function addProjMgmt() {
+  const n = document.getElementById('newProjMgmtName').value.trim();
+  if (!n) return;
+  const stages = JSON.parse(JSON.stringify(ALL_WORK_STAGES)).map(s => ({...s, active:TYPE_STAGES.renovation.includes(s.id), startDate:'', endDate:'', statusWS:'pending'}));
+  const proj = {
+    id: Date.now(), name: n, type: 'renovation', customType:'', totalPrice:0,
+    contacts:{}, contactsList:[],
+    workStages: stages, paymentStages: JSON.parse(JSON.stringify(DEFAULT_PAYMENT_STAGES)), notes:[]
+  };
+  // Add default client contact
+  proj.contactsList.push({id:'c_client_'+Date.now(), role:'client', label:'לקוח', icon:'🏠', color:'#2980b9', fields:{name:'',phone:'',email:'',addr:''}, extra:[]});
+  projMgmtDB.projects.push(proj);
+  projMgmtDB.activeProjId = proj.id;
+  document.getElementById('newProjMgmtName').value = '';
+  saveProjMgmt();
+}
+
+function setActiveProjMgmt(id) { projMgmtDB.activeProjId = id; expandedContactIds.clear(); saveProjMgmt(); }
+
+function updateProjField(f, v) {
+  const p = getActiveProj(); if(!p) return;
+  p[f] = v;
+  localStorage.setItem(PROJ_MGMT_KEY, JSON.stringify(projMgmtDB));
+  if (f === 'name' || f === 'customType') renderProjMgmt();
+}
+
+function updateProjFieldAndType(f, v) {
+  const p = getActiveProj(); if(!p) return;
+  p[f] = v;
+  const sel = document.getElementById('projTypeCustom');
+  if (v === 'custom') {
+    sel.style.display = 'block';
+  } else {
+    sel.style.display = 'none';
+    // Auto-set stages
+    const relevant = TYPE_STAGES[v] || TYPE_STAGES.renovation;
+    p.workStages.forEach(s => { if (!s._manual) s.active = relevant.includes(s.id); });
+  }
+  localStorage.setItem(PROJ_MGMT_KEY, JSON.stringify(projMgmtDB));
+  renderProjMgmt();
+}
+
+function showProjSection(sec) {
+  currentProjSection = sec;
+  ['contacts','stages','finance','log','tasks'].forEach(s => {
+    document.getElementById('psection-'+s).style.display = s===sec?'block':'none';
+    document.getElementById('psec-'+s).classList.toggle('active', s===sec);
+  });
+  if (sec === 'tasks') renderProjTasks();
+}
+
+// ── CONTACTS ──
+function addNewContactCard() {
+  const p = getActiveProj(); if(!p) return;
+  // Pick role not yet present
+  const usedRoles = (p.contactsList||[]).map(c=>c.role);
+  const roles = Object.keys(CONTACT_ROLES);
+  const nextRole = roles.find(r => !usedRoles.includes(r)) || 'client';
+  const rd = CONTACT_ROLES[nextRole];
+  const newContact = {
+    id: 'c_'+Date.now(), role: nextRole,
+    label: rd.label, icon: rd.icon, color: rd.color,
+    fields: {}, extra: []
+  };
+  rd.fields.forEach(f => { newContact.fields[f.k] = ''; });
+  if(!p.contactsList) p.contactsList = [];
+  p.contactsList.push(newContact);
+  expandedContactIds.add(newContact.id);
+  saveProjMgmt();
+}
+
+function deleteContactCard(cid) {
+  const p = getActiveProj(); if(!p) return;
+  p.contactsList = p.contactsList.filter(c=>c.id!==cid);
+  expandedContactIds.delete(cid);
+  saveProjMgmt();
+}
+
+function toggleContactExpand(cid) {
+  if (expandedContactIds.has(cid)) expandedContactIds.delete(cid);
+  else expandedContactIds.add(cid);
+  renderProjMgmt();
+}
+
+function updateContactField(cid, field, val) {
+  const p = getActiveProj(); if(!p) return;
+  const c = p.contactsList.find(c=>c.id===cid); if(!c) return;
+  c.fields[field] = val;
+  // Update label/icon/color if role changed
+  localStorage.setItem(PROJ_MGMT_KEY, JSON.stringify(projMgmtDB));
+}
+
+function updateContactRole(cid, newRole) {
+  const p = getActiveProj(); if(!p) return;
+  const c = p.contactsList.find(c=>c.id===cid); if(!c) return;
+  const rd = CONTACT_ROLES[newRole] || {label:newRole, icon:'👤', color:'#555', fields:[]};
+  c.role = newRole; c.label = rd.label; c.icon = rd.icon; c.color = rd.color;
+  // Keep existing field values, add missing ones
+  rd.fields.forEach(f => { if(!c.fields[f.k]) c.fields[f.k]=''; });
+  saveProjMgmt();
+}
+
+function addExtraField(cid) {
+  const p = getActiveProj(); if(!p) return;
+  const c = p.contactsList.find(c=>c.id===cid); if(!c) return;
+  const lbl = prompt('שם השדה החדש:'); if(!lbl) return;
+  c.extra.push({label:lbl, value:''});
+  saveProjMgmt();
+}
+
+function deleteExtraField(cid, idx) {
+  const p = getActiveProj(); if(!p) return;
+  const c = p.contactsList.find(c=>c.id===cid); if(!c) return;
+  c.extra.splice(idx,1);
+  saveProjMgmt();
+}
+
+function updateExtraFieldVal(cid, idx, val) {
+  const p = getActiveProj(); if(!p) return;
+  const c = p.contactsList.find(c=>c.id===cid); if(!c) return;
+  c.extra[idx].value = val;
+  localStorage.setItem(PROJ_MGMT_KEY, JSON.stringify(projMgmtDB));
+}
+
+// ── WORK STAGES ──
+function toggleWorkStage(sid) {
+  const p = getActiveProj(); if(!p) return;
+  const s = p.workStages.find(s=>s.id===sid); if(!s) return;
+  s.active = !s.active;
+  saveProjMgmt();
+}
+
+function updateWorkStageField(sid, field, val) {
+  const p = getActiveProj(); if(!p) return;
+  const s = p.workStages.find(s=>s.id===sid); if(!s) return;
+  s[field] = val;
+  localStorage.setItem(PROJ_MGMT_KEY, JSON.stringify(projMgmtDB));
+  if (field === 'statusWS') renderProjMgmt();
+}
+
+function addCustomStage() {
+  const p = getActiveProj(); if(!p) return;
+  const name = prompt('שם השלב:'); if(!name) return;
+  const phase = prompt('שלב-על (למשל: ו׳ – ביצוע ופיקוח):') || 'שלב ידני';
+  const desc  = prompt('תיאור קצר:') || '';
+  p.workStages.push({
+    id: 'manual_'+Date.now(), phase, name, desc,
+    active:true, _manual:true,
+    startDate:'', endDate:'', statusWS:'pending', types:['renovation','interior','permit','extension']
+  });
+  saveProjMgmt();
+}
+
+function deleteWorkStage(sid) {
+  const p = getActiveProj(); if(!p) return;
+  if (!confirm('מחק שלב זה?')) return;
+  p.workStages = p.workStages.filter(s=>s.id!==sid);
+  saveProjMgmt();
+}
+
+// ── PAYMENTS ──
+function addPaymentStage() {
+  const p = getActiveProj(); if(!p) return;
+  p.paymentStages.push({id:Date.now(), name:'שלב חדש', pct:0, dueDate:'', status:'pending', receivedDate:''});
+  saveProjMgmt();
+}
+
+function updatePaymentField(id, field, val) {
+  const p = getActiveProj(); if(!p) return;
+  // id can come as string from HTML onchange — normalize to number if possible
+  const numId = isNaN(Number(id)) ? id : Number(id);
+  const s = p.paymentStages.find(s => s.id === numId || s.id === id); if(!s) return;
+  const stageId = s.id; // use the actual stored id for matching
+
+  s[field] = field === 'pct' ? parseFloat(val)||0 : val;
+
+  // ── Auto-sync "תשלומים שהתקבלו" when status changes ──
+  if (field === 'status') {
+    if (!p.received) p.received = [];
+    const tot = p.totalPrice || 0;
+    const amt = Math.round(tot * s.pct / 100);
+    const today = new Date().toISOString().split('T')[0];
+
+    // Find existing auto-entry for this stage (match by stageId, either type)
+    const existingIdx = p.received.findIndex(r =>
+      r._stageId === stageId || r._stageId === numId || String(r._stageId) === String(stageId)
+    );
+
+    if (val === 'paid') {
+      if (!s.receivedDate) s.receivedDate = today;
+      const paidAmt = s.paidAmount ? parseFloat(s.paidAmount) : amt;
+
+      if (existingIdx >= 0) {
+        p.received[existingIdx].amount = paidAmt;
+        p.received[existingIdx].date   = s.receivedDate || today;
+        p.received[existingIdx].desc   = s.name;
+        p.received[existingIdx].note   = 'נרשם אוטומטית';
+        p.received[existingIdx]._auto  = true;
+      } else {
+        p.received.push({
+          id: Date.now(),
+          _stageId: stageId,
+          _auto: true,
+          desc: s.name,
+          amount: paidAmt,
+          date: s.receivedDate || today,
+          method: 'העברה בנקאית',
+          note: 'נרשם אוטומטית'
+        });
+      }
+    } else if (val === 'partial') {
+      const partialAmt = s.paidAmount ? parseFloat(s.paidAmount) : Math.round(amt * 0.5);
+      if (existingIdx >= 0) {
+        p.received[existingIdx].amount = partialAmt;
+        p.received[existingIdx].date   = s.receivedDate || today;
+        p.received[existingIdx].desc   = s.name + ' (חלקי)';
+        p.received[existingIdx].note   = 'תשלום חלקי — נרשם אוטומטית';
+        p.received[existingIdx]._auto  = true;
+      } else {
+        p.received.push({
+          id: Date.now(),
+          _stageId: stageId,
+          _auto: true,
+          desc: s.name + ' (חלקי)',
+          amount: partialAmt,
+          date: s.receivedDate || today,
+          method: 'העברה בנקאית',
+          note: 'תשלום חלקי — נרשם אוטומטית'
+        });
+      }
+    } else if (val === 'pending') {
+      if (existingIdx >= 0 && p.received[existingIdx]._auto) {
+        p.received.splice(existingIdx, 1);
+      }
+      s.receivedDate = '';
+    }
+  }
+
+  // If paidAmount changed and status is paid/partial — update received entry
+  if (field === 'paidAmount' && (s.status === 'paid' || s.status === 'partial')) {
+    if (!p.received) p.received = [];
+    const existingIdx = p.received.findIndex(r =>
+      r._stageId === stageId || String(r._stageId) === String(stageId)
+    );
+    if (existingIdx >= 0) {
+      p.received[existingIdx].amount = parseFloat(val) || 0;
+    }
+  }
+
+  // Toast: show confirmation when status → paid/partial
+  if (field === 'status' && (val === 'paid' || val === 'partial')) {
+    setTimeout(() => {
+      document.querySelectorAll('._pay_toast').forEach(t => t.remove());
+      const toast = document.createElement('div');
+      toast.className = '_pay_toast';
+      toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2b3c;color:white;padding:12px 22px;border-radius:10px;font-family:"Heebo",sans-serif;font-size:12px;font-weight:700;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,0.25);cursor:pointer;display:flex;align-items:center;gap:10px;';
+      toast.innerHTML = `<span>✅ נרשם אוטומטית ב"תשלומים שהתקבלו"</span><span style="background:#c8a96e;color:#1a2b3c;padding:3px 10px;border-radius:5px;font-size:11px;" onclick="showFinTab('received');this.closest('._pay_toast').remove()">צפה ▶</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }, 150);
+  }
+
+  saveProjMgmt();
+}
+
+function deletePaymentStage(id) {
+  const p = getActiveProj(); if(!p) return;
+  p.paymentStages = p.paymentStages.filter(s=>s.id!==id);
+  saveProjMgmt();
+}
+
+// ── NOTES ──
+function addNote() {
+  const p = getActiveProj(); if(!p) return;
+  const text = document.getElementById('noteText').value.trim(); if(!text) return;
+  p.notes.unshift({id:Date.now(), from:document.getElementById('noteFrom').value, text, date:new Date().toLocaleDateString('he-IL')});
+  document.getElementById('noteText').value = '';
+  saveProjMgmt();
+}
+
+// ══════════════════════════════════════════
+// PROJ TASKS (embedded task management)
+// ══════════════════════════════════════════
+
+function getProjTasks() {
+  const p = getActiveProj();
+  if (!p) return [];
+  if (!p.projTasks) p.projTasks = [];
+  return p.projTasks;
+}
+
+// ── Consultants popup for proj tasks ──
+function togglePtaskConsPopup() {
+  const popup = document.getElementById('ptaskConsPopup');
+  if (!popup) return;
+  if (popup.style.display === 'block') {
+    popup.style.display = 'none';
+    return;
+  }
+  // Populate with tasksDB consultants
+  const cons = (tasksDB && tasksDB.consultants) ? tasksDB.consultants : DEFAULT_CONS;
+  popup.innerHTML = cons.map(c =>
+    `<label style="display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:6px;cursor:pointer;padding:2px 4px;border-radius:3px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+      <input type="checkbox" class="ptask-cons-cb" value="${c}" onchange="updatePtaskConsLabel()"> ${c}
+    </label>`
+  ).join('');
+  popup.style.display = 'block';
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#ptaskConsHeader') && !e.target.closest('#ptaskConsPopup')) {
+    const p = document.getElementById('ptaskConsPopup');
+    if (p) p.style.display = 'none';
+  }
+});
+
+function updatePtaskConsLabel() {
+  const sel = Array.from(document.querySelectorAll('.ptask-cons-cb:checked')).map(cb => cb.value);
+  const lbl = document.getElementById('ptaskConsLabel');
+  if (lbl) lbl.innerText = sel.length > 0 ? sel.join(', ') : 'בחר יועצים...';
+}
+
+function addProjTask() {
+  const form = document.getElementById('ptaskForm');
+  form.style.display = 'block';
+  document.getElementById('ptaskDesc').value = '';
+  document.getElementById('ptaskBuilding').value = '';
+  document.getElementById('ptaskApt').value = '';
+  document.getElementById('ptaskNotes').value = '';
+  document.getElementById('ptaskPriority').value = 'רגיל';
+  document.getElementById('ptaskDate').value = '';
+  const popup = document.getElementById('ptaskConsPopup');
+  if (popup) popup.style.display = 'none';
+  const lbl = document.getElementById('ptaskConsLabel');
+  if (lbl) lbl.innerText = 'בחר יועצים...';
+  // Re-populate cons popup checkboxes (reset)
+  const cons = (tasksDB && tasksDB.consultants) ? tasksDB.consultants : DEFAULT_CONS;
+  const consPopup = document.getElementById('ptaskConsPopup');
+  if (consPopup) {
+    consPopup.innerHTML = cons.map(c =>
+      `<label style="display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:6px;cursor:pointer;padding:2px 4px;border-radius:3px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+        <input type="checkbox" class="ptask-cons-cb" value="${c}" onchange="updatePtaskConsLabel()"> ${c}
+      </label>`
+    ).join('');
+  }
+  document.getElementById('ptaskDesc').focus();
+}
+
+function cancelProjTask() {
+  document.getElementById('ptaskForm').style.display = 'none';
+}
+
+function saveProjTask() {
+  const desc = document.getElementById('ptaskDesc').value.trim();
+  if (!desc) { document.getElementById('ptaskDesc').style.border='2px solid #e74c3c'; document.getElementById('ptaskDesc').focus(); return; }
+  document.getElementById('ptaskDesc').style.border='1px solid var(--border)';
+  const p = getActiveProj(); if (!p) return;
+  if (!p.projTasks) p.projTasks = [];
+  const selCons = Array.from(document.querySelectorAll('.ptask-cons-cb:checked')).map(cb => cb.value);
+  p.projTasks.push({
+    id: Date.now(),
+    desc,
+    building: document.getElementById('ptaskBuilding').value.trim(),
+    apt: document.getElementById('ptaskApt').value.trim(),
+    cons: selCons,
+    priority: document.getElementById('ptaskPriority').value,
+    date: document.getElementById('ptaskDate').value || new Date().toISOString().split('T')[0],
+    notes: document.getElementById('ptaskNotes').value.trim(),
+    status: 'pending',
+    createdAt: new Date().toISOString().split('T')[0]
+  });
+  document.getElementById('ptaskForm').style.display = 'none';
+  saveProjMgmt();
+  renderProjTasks();
+}
+
+function updateProjTaskStatus(tid, val) {
+  const p = getActiveProj(); if (!p || !p.projTasks) return;
+  const t = p.projTasks.find(t => t.id === tid); if (!t) return;
+  t.status = val;
+  saveProjMgmt();
+  renderProjTasks();
+}
+
+function cycleProjTaskPriority(tid) {
+  const p = getActiveProj(); if (!p || !p.projTasks) return;
+  const t = p.projTasks.find(t => t.id === tid); if (!t) return;
+  const cycle = {'רגיל':'בינוני','בינוני':'דחוף','דחוף':'רגיל'};
+  t.priority = cycle[t.priority || 'רגיל'];
+  saveProjMgmt();
+  renderProjTasks();
+}
+
+function inlineProjTask(el, tid, field, type) {
+  if (el.querySelector('input,textarea')) return;
+  const p = getActiveProj(); if (!p || !p.projTasks) return;
+  const t = p.projTasks.find(t => t.id === tid); if (!t) return;
+  const oldVal = (t[field] || '');
+  const displayVal = el.innerText === '-' ? '' : el.innerText;
+  el.innerHTML = type === 'date'
+    ? `<input type="date" style="width:100%;padding:3px;border:1px solid var(--gold);border-radius:3px;font-size:11px;" value="${oldVal}">`
+    : `<input type="text" style="width:100%;padding:3px;border:1px solid var(--gold);border-radius:3px;font-size:12px;font-family:'Heebo',sans-serif;" value="${displayVal}">`;
+  const inp = el.querySelector('input');
+  inp.focus();
+  inp.onblur = () => { t[field] = inp.value; saveProjMgmt(); renderProjTasks(); };
+  inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
+}
+
+function editProjTaskCons(tid) {
+  const p = getActiveProj(); if (!p || !p.projTasks) return;
+  const t = p.projTasks.find(t => t.id === tid); if (!t) return;
+  const res = prompt('ערוך יועצים (מופרדים בפסיק):', (t.cons||[]).join(', '));
+  if (res !== null) {
+    t.cons = res.split(',').map(s => s.trim()).filter(s => s);
+    saveProjMgmt();
+    renderProjTasks();
+  }
+}
+
+function deleteProjTask(tid) {
+  if (!confirm('מחק משימה?')) return;
+  const p = getActiveProj(); if (!p || !p.projTasks) return;
+  p.projTasks = p.projTasks.filter(t => t.id !== tid);
+  saveProjMgmt();
+  renderProjTasks();
+}
+
+function resetPtaskFilters() {
+  ['ptaskFilterStatus','ptaskFilterBuilding','ptaskFilterCons','ptaskFilterPrio'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = 'all';
+  });
+  renderProjTasks();
+}
+
+function renderProjTasks() {
+  const p = getActiveProj();
+  if (!p) return;
+  if (!p.projTasks) p.projTasks = [];
+  const tasks = p.projTasks;
+
+  const getVal = id => { const el = document.getElementById(id); return el ? el.value : 'all'; };
+  const filterStatus   = getVal('ptaskFilterStatus');
+  const filterBuilding = getVal('ptaskFilterBuilding');
+  const filterCons     = getVal('ptaskFilterCons');
+  const filterPrio     = getVal('ptaskFilterPrio');
+
+  // ── Populate building dropdown (dynamic) ──
+  const bldgSel = document.getElementById('ptaskFilterBuilding');
+  if (bldgSel) {
+    const buildings = [...new Set(tasks.map(t => t.building).filter(Boolean))].sort();
+    const curBldg = bldgSel.value;
+    bldgSel.innerHTML = '<option value="all">כל הבניינים</option>' +
+      buildings.map(b => `<option value="${b}" ${curBldg===b?'selected':''}>${b}</option>`).join('');
+  }
+
+  // ── Populate consultant dropdown (dynamic) ──
+  const consSel = document.getElementById('ptaskFilterCons');
+  if (consSel) {
+    const allCons = [...new Set(tasks.flatMap(t => t.cons||[]))].sort();
+    const curCons = consSel.value;
+    consSel.innerHTML = '<option value="all">כל היועצים</option>' +
+      allCons.map(c => `<option value="${c}" ${curCons===c?'selected':''}>${c}</option>`).join('');
+  }
+
+  // ── Stats (always on full tasks, not filtered) ──
+  const statsEl = document.getElementById('ptaskStats');
+  if (statsEl) {
+    const total   = tasks.length;
+    const done    = tasks.filter(t => t.status === 'done').length;
+    const urgent  = tasks.filter(t => t.priority === 'דחוף' && t.status !== 'done').length;
+    const working = tasks.filter(t => t.status === 'working').length;
+    const pct     = total ? Math.round(done / total * 100) : 0;
+    statsEl.innerHTML = [
+      ['📋 סה"כ', total,        '#2e4057', '#e8ecf0'],
+      ['✅ בוצע', done,         '#27ae60', '#edfbf3'],
+      ['🔄 בעבודה', working,   '#2980b9', '#e8f4fd'],
+      ['🔥 דחוף', urgent,      '#d63031', '#fdf0f0'],
+      ['📊 התקדמות', pct+'%',  '#c8a96e', '#fdf7ee'],
+    ].map(([l, v, col, bg]) =>
+      `<div style="background:${bg};border:1px solid ${col}33;border-radius:8px;padding:7px 14px;text-align:center;min-width:74px;">
+        <div style="font-size:9px;font-weight:700;color:#999;margin-bottom:2px;">${l}</div>
+        <div style="font-size:17px;font-weight:800;color:${col};">${v}</div>
+      </div>`
+    ).join('');
+  }
+
+  // ── Apply all filters ──
+  let visible = tasks;
+  if (filterStatus === 'active') visible = visible.filter(t => t.status !== 'done');
+  else if (filterStatus === 'done') visible = visible.filter(t => t.status === 'done');
+  if (filterBuilding !== 'all') visible = visible.filter(t => t.building === filterBuilding);
+  if (filterCons !== 'all') visible = visible.filter(t => (t.cons||[]).includes(filterCons));
+  if (filterPrio !== 'all') visible = visible.filter(t => t.priority === filterPrio);
+
+  // ── Sort: urgent first, done last, then by date ──
+  const prioOrder = {'דחוף':0, 'בינוני':1, 'רגיל':2};
+  visible = [...visible].sort((a, b) => {
+    if (a.status === 'done' && b.status !== 'done') return 1;
+    if (b.status === 'done' && a.status !== 'done') return -1;
+    const pd = (prioOrder[a.priority]||2) - (prioOrder[b.priority]||2);
+    if (pd !== 0) return pd;
+    return (a.date||'').localeCompare(b.date||'');
+  });
+
+  const tbody = document.getElementById('ptaskTableBody');
+  if (!tbody) return;
+
+  if (visible.length === 0) {
+    const anyFilter = filterBuilding !== 'all' || filterCons !== 'all' || filterPrio !== 'all' || filterStatus !== 'all';
+    tbody.innerHTML = `<tr><td colspan="9" style="padding:30px;text-align:center;color:#bbb;font-size:13px;">
+      ${anyFilter ? '🔍 אין תוצאות לפי הסינון הנוכחי — <span style="cursor:pointer;color:var(--accent);text-decoration:underline;" onclick="resetPtaskFilters()">איפוס סינון</span>' : 'אין משימות — לחץ "+ משימה חדשה"'}
+    </td></tr>`;
+    return;
+  }
+
+  const prioColors = {'דחוף':'#e74c3c', 'בינוני':'#e67e22', 'רגיל':'#27ae60'};
+  const statusColors = {pending:'#f39c12', working:'#2980b9', done:'#27ae60'};
+  const today = new Date().toISOString().split('T')[0];
+
+  tbody.innerHTML = visible.map(t => {
+    const isDone   = t.status === 'done';
+    const isOv     = !isDone && t.date && t.date < today;
+    const rowStyle = isDone ? 'opacity:0.6;' : isOv ? 'background:#fff9f9;' : '';
+    const txtStyle = isDone ? 'text-decoration:line-through;color:#aaa;' : '';
+    const sc = statusColors[t.status] || '#f39c12';
+    const pc = prioColors[t.priority] || '#27ae60';
+    return `<tr style="${rowStyle}border-bottom:1px solid #f0f0f0;" onmouseover="this.style.background='#fffdf8'" onmouseout="this.style.background='${isOv?'#fff9f9':''}${isDone?'':'white'}'">
+      <td style="padding:6px 10px;${txtStyle}" class="editable" onclick="inlineProjTask(this,${t.id},'desc','text')">${t.desc}</td>
+      <td style="padding:6px 8px;${txtStyle}color:var(--accent);" class="editable" onclick="inlineProjTask(this,${t.id},'building','text')">${t.building||'-'}</td>
+      <td style="padding:6px 8px;${txtStyle}" class="editable" onclick="inlineProjTask(this,${t.id},'apt','text')">${t.apt||'-'}</td>
+      <td style="padding:6px 8px;font-size:10px;color:#666;cursor:pointer;" onclick="editProjTaskCons(${t.id})">${(t.cons||[]).join(', ')||'-'}</td>
+      <td style="padding:6px 8px;">
+        <span class="prio-pill" style="background:${pc};color:white;cursor:pointer;" onclick="cycleProjTaskPriority(${t.id})">${t.priority||'רגיל'}</span>
+      </td>
+      <td style="padding:6px 8px;font-size:11px;color:${isOv?'#e74c3c':'#888'};" class="editable" onclick="inlineProjTask(this,${t.id},'date','date')">${isOv?'🔴 ':''}${t.date||'---'}</td>
+      <td style="padding:6px 8px;font-size:11px;color:#666;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" class="editable" title="${t.notes||''}" onclick="inlineProjTask(this,${t.id},'notes','text')">${t.notes||'-'}</td>
+      <td style="padding:6px 8px;">
+        <select class="status-pill" style="background:${sc};" onchange="updateProjTaskStatus(${t.id},this.value)">
+          <option value="pending" ${t.status==='pending'?'selected':''}>טרם</option>
+          <option value="working" ${t.status==='working'?'selected':''}>עבודה</option>
+          <option value="done" ${t.status==='done'?'selected':''}>בוצע</option>
+        </select>
+      </td>
+      <td style="padding:6px 4px;">
+        <button onclick="deleteProjTask(${t.id})" style="background:none;border:none;cursor:pointer;opacity:0.2;font-size:14px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.2'">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+
+// ── RENDER ──
+const STATUS_COLORS = {pending:'#e0e0e0', inprogress:'#f39c12', done:'#27ae60', blocked:'#e74c3c'};
+const STATUS_LABELS = {pending:'ממתין', inprogress:'🔄 בתהליך', done:'✅ הושלם', blocked:'🚫 בלוק'};
+const GANTT_COLORS  = ['#c8a96e','#2e4057','#27ae60','#e74c3c','#9b59b6','#3498db','#e67e22','#16a085'];
+
+function renderProjMgmt() {
+  const proj = getActiveProj();
+
+  // Sidebar
+  document.getElementById('projList').innerHTML = projMgmtDB.projects.map(p => {
+    const tot = p.totalPrice||0;
+    const paid = (p.paymentStages||[]).filter(s=>s.status==='paid').reduce((a,s)=>a+(tot*s.pct/100),0);
+    const pp = tot ? Math.round(paid/tot*100) : 0;
+    const ws = (p.workStages||[]).filter(s=>s.active);
+    const wp = ws.length ? Math.round(ws.filter(s=>s.statusWS==='done').length/ws.length*100) : 0;
+    const typeLabel = {renovation:'שיפוץ',interior:'עיצוב פנים',permit:'תכנון+היתר',extension:'תוספת',custom:p.customType||'מותאם'}[p.type]||p.type;
+    return `<div class="proj-list-item ${p.id===projMgmtDB.activeProjId?'active':''}" onclick="setActiveProjMgmt(${p.id})">
+      <div style="font-weight:700;font-size:12px;">${p.name}</div>
+      <div style="font-size:10px;opacity:0.7;margin-top:2px;">${typeLabel}</div>
+      <div style="display:flex;gap:8px;margin-top:5px;">
+        <span style="font-size:9px;background:rgba(200,169,110,0.3);padding:1px 5px;border-radius:3px;">💰 ${pp}%</span>
+        <span style="font-size:9px;background:rgba(255,255,255,0.15);padding:1px 5px;border-radius:3px;">📊 ${wp}%</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (!proj) {
+    document.getElementById('projEmpty').style.display='flex';
+    document.getElementById('projDetail').style.display='none';
+    return;
+  }
+  document.getElementById('projEmpty').style.display='none';
+  document.getElementById('projDetail').style.display='block';
+
+  // Migrate old contacts format
+  migrateContacts(proj);
+
+  // Topbar
+  document.getElementById('projDetailTitle').value = proj.name;
+  const tsel = document.getElementById('projTypeSelect');
+  if (tsel) {
+    tsel.value = proj.type||'renovation';
+    const customIn = document.getElementById('projTypeCustom');
+    if (customIn) {
+      customIn.style.display = proj.type==='custom' ? 'block' : 'none';
+      customIn.value = proj.customType||'';
+    }
+  }
+
+  // Finance hero
+  const tot = proj.totalPrice||0;
+  const paid = proj.paymentStages.filter(s=>s.status==='paid').reduce((a,s)=>a+(tot*s.pct/100),0);
+  const partial = proj.paymentStages.filter(s=>s.status==='partial').reduce((a,s)=>a+(tot*s.pct/100*0.5),0);
+  const pending = tot-paid-partial;
+  const ws = proj.workStages.filter(s=>s.active);
+  const wp = ws.length ? Math.round(ws.filter(s=>s.statusWS==='done').length/ws.length*100) : 0;
+  const pp = tot ? Math.round((paid+partial)/tot*100) : 0;
+  document.getElementById('projOverallPct').innerText = wp+'%';
+  document.getElementById('projOverallBar').style.width = wp+'%';
+  document.getElementById('projDetailSub').innerText = (proj.contactsList[0]?.fields?.name||'') + (proj.contactsList[0]?.fields?.addr?' | '+proj.contactsList[0].fields.addr:'') || 'בחר לשונית לעריכה';
+
+  document.getElementById('projFinanceHero').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 20px;background:linear-gradient(135deg,#1a2b3c,#2e4057);">
+      ${[['💵 הסכם','₪'+tot.toLocaleString(),'#c8a96e'],['✅ התקבל','₪'+Math.round(paid+partial).toLocaleString(),'#2ecc71'],['⏳ ממתין','₪'+Math.round(pending).toLocaleString(),'#f39c12'],['📊 ביצוע',wp+'%','#3498db']]
+        .map(([l,v,c])=>`<div style="text-align:center;color:white;padding:6px;">
+          <div style="font-size:8px;opacity:0.6;font-weight:700;margin-bottom:3px;">${l}</div>
+          <div style="font-size:18px;font-weight:800;color:${c};">${v}</div>
+        </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:12px;padding:6px 20px 10px;background:#1a2b3c;">
+      <div style="flex:1;"><div style="font-size:9px;color:rgba(255,255,255,0.5);margin-bottom:2px;">💰 גביה ${pp}%</div><div style="background:#333;border-radius:10px;height:5px;"><div style="width:${pp}%;height:5px;background:#27ae60;border-radius:10px;"></div></div></div>
+      <div style="flex:1;"><div style="font-size:9px;color:rgba(255,255,255,0.5);margin-bottom:2px;">📐 ביצוע ${wp}%</div><div style="background:#333;border-radius:10px;height:5px;"><div style="width:${wp}%;height:5px;background:#c8a96e;border-radius:10px;"></div></div></div>
+    </div>`;
+
+  // ── CONTACTS ──
+  const cl = document.getElementById('contactsList');
+  if (cl) {
+    cl.innerHTML = (proj.contactsList||[]).map(contact => {
+      const isOpen = expandedContactIds.has(contact.id);
+      const rd = CONTACT_ROLES[contact.role] || {label:contact.label||contact.role, icon:'👤', color:'#555', fields:[]};
+      const summary = rd.fields.map(f=>contact.fields[f.k]).filter(Boolean).slice(0,2).join(' · ') || 'אין פרטים עדיין';
+
+      let fieldsHtml = '';
+      if (isOpen) {
+        // Role selector
+        fieldsHtml += `<div style="margin-bottom:10px;">
+          <label style="font-size:9px;color:#888;font-weight:700;display:block;margin-bottom:3px;">תפקיד</label>
+          <select onchange="updateContactRole('${contact.id}',this.value)" style="width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:4px;font-family:'Heebo',sans-serif;font-size:12px;">
+            ${Object.entries(CONTACT_ROLES).map(([k,v])=>`<option value="${k}" ${contact.role===k?'selected':''}>${v.icon} ${v.label}</option>`).join('')}
+          </select>
+        </div>`;
+        // Standard fields
+        rd.fields.forEach(f => {
+          fieldsHtml += `<div class="contact-field">
+            <label>${f.lbl}</label>
+            <input value="${(contact.fields[f.k]||'').replace(/"/g,'&quot;')}" oninput="updateContactField('${contact.id}','${f.k}',this.value)" placeholder="${f.lbl}...">
+          </div>`;
+        });
+        // Extra fields
+        (contact.extra||[]).forEach((ex,i) => {
+          fieldsHtml += `<div class="contact-field" style="display:flex;align-items:center;gap:4px;">
+            <div style="flex:1;">
+              <label>${ex.label}</label>
+              <input value="${(ex.value||'').replace(/"/g,'&quot;')}" oninput="updateExtraFieldVal('${contact.id}',${i},this.value)">
+            </div>
+            <button onclick="deleteExtraField('${contact.id}',${i})" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:14px;padding:0 4px;margin-top:14px;">✕</button>
+          </div>`;
+        });
+        fieldsHtml += `<button onclick="addExtraField('${contact.id}')" style="margin-top:8px;width:100%;background:none;border:1px dashed #ccc;border-radius:4px;padding:5px;font-size:11px;color:#888;cursor:pointer;font-family:'Heebo',sans-serif;">+ הוסף שדה</button>`;
+      }
+
+      return `<div style="background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;border-right:4px solid ${contact.color};">
+        <div onclick="toggleContactExpand('${contact.id}')" style="display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;" onmouseover="this.style.background='#fafafa'" onmouseout="this.style.background='white'">
+          <div style="font-size:20px;">${contact.icon}</div>
+          <div style="flex:1;">
+            <div style="font-size:11px;font-weight:800;color:${contact.color};text-transform:uppercase;letter-spacing:0.5px;">${contact.label}</div>
+            <div style="font-size:12px;color:#333;margin-top:1px;">${contact.fields[rd.fields[0]?.k||'name']||'לחץ לפתוח ולעריכה'}</div>
+            <div style="font-size:11px;color:#888;">${summary}</div>
+          </div>
+          <div style="font-size:11px;color:#bbb;">${isOpen?'▲':'▼'}</div>
+          <button onclick="event.stopPropagation();deleteContactCard('${contact.id}')" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:13px;opacity:0.5;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.5'">🗑️</button>
+        </div>
+        ${isOpen?`<div style="padding:12px 14px;border-top:1px solid var(--border);background:#fafafa;">${fieldsHtml}</div>`:''}
+      </div>`;
+    }).join('');
+  }
+
+  // ── WORK STAGES ──
+  const wsg = document.getElementById('workStagesGrid');
+  if (wsg) {
+    let lastPhase = '';
+    wsg.innerHTML = proj.workStages.map(s => {
+      const sc = STATUS_COLORS[s.statusWS||'pending'];
+      let phaseHeader = '';
+      if (s.phase !== lastPhase) {
+        phaseHeader = `<div style="font-size:10px;font-weight:800;color:var(--accent);padding:10px 0 4px;letter-spacing:0.5px;border-bottom:1px solid var(--border);margin-bottom:4px;">${s.phase}</div>`;
+        lastPhase = s.phase;
+      }
+      return phaseHeader + `<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:white;border-radius:6px;border:1px solid ${s.active?'var(--border)':'#eee'};opacity:${s.active?1:0.5};">
+        <div style="width:10px;height:10px;border-radius:50%;background:${sc};flex-shrink:0;"></div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:12px;font-weight:${s.active?'600':'400'};color:${s.active?'#1a2b3c':'#aaa'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.name}</div>
+        </div>
+        ${s.active?`<input type="date" value="${s.startDate||''}" onchange="updateWorkStageField('${s.id}','startDate',this.value)" style="width:110px;padding:3px 5px;border:1px solid var(--border);border-radius:4px;font-size:10px;font-family:'Heebo',sans-serif;">
+        <input type="date" value="${s.endDate||''}" onchange="updateWorkStageField('${s.id}','endDate',this.value)" style="width:110px;padding:3px 5px;border:1px solid var(--border);border-radius:4px;font-size:10px;font-family:'Heebo',sans-serif;">
+        <select onchange="updateWorkStageField('${s.id}','statusWS',this.value)" style="padding:3px 6px;border:none;border-radius:4px;font-size:10px;font-family:'Heebo',sans-serif;background:${sc};font-weight:700;cursor:pointer;">
+          ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${(s.statusWS||'pending')===k?'selected':''}>${v}</option>`).join('')}
+        </select>` : ''}
+        <button onclick="toggleWorkStage('${s.id}')" style="width:32px;height:18px;border-radius:9px;border:none;cursor:pointer;background:${s.active?'var(--accent)':'#ddd'};position:relative;flex-shrink:0;" title="${s.active?'כבה שלב':'הפעל שלב'}">
+          <div style="width:12px;height:12px;background:white;border-radius:50%;position:absolute;top:3px;${s.active?'left:3px':'right:3px'};transition:0.2s;"></div>
+        </button>
+        ${s._manual?`<button onclick="deleteWorkStage('${s.id}')" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:12px;opacity:0.4;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.4'">🗑️</button>`:''}
+      </div>`;
+    }).join('');
+  }
+
+  // ── GANTT ──
+  const gt = document.getElementById('ganttToggle');
+  if(gt) gt.innerHTML = `
+    <button onclick="ganttViewMode='gantt';renderProjMgmt();" style="padding:3px 10px;border:none;border-radius:4px 0 0 4px;cursor:pointer;font-family:'Heebo',sans-serif;font-size:11px;font-weight:700;background:${ganttViewMode==='gantt'?'var(--navy)':'#eee'};color:${ganttViewMode==='gantt'?'white':'#666'};">📅 גאנט</button>
+    <button onclick="ganttViewMode='table';renderProjMgmt();" style="padding:3px 10px;border:none;border-radius:0 4px 4px 0;cursor:pointer;font-family:'Heebo',sans-serif;font-size:11px;font-weight:700;background:${ganttViewMode==='table'?'var(--navy)':'#eee'};color:${ganttViewMode==='table'?'white':'#666'};">📋 טבלה</button>`;
+
+  const ganttEl = document.getElementById('ganttGrid');
+  if (ganttEl) {
+    const awd = proj.workStages.filter(s=>s.active && s.startDate && s.endDate);
+    if (ganttViewMode==='table' || awd.length===0) {
+      const rows = proj.workStages.filter(s=>s.active).map(s=>`<tr style="border-bottom:1px solid #f0f0f0;">
+        <td style="padding:6px 10px;font-size:11px;font-weight:600;">${s.name}</td>
+        <td style="padding:6px 10px;font-size:10px;color:#888;">${s.phase}</td>
+        <td style="padding:6px 10px;font-size:11px;">${s.startDate||'—'}</td>
+        <td style="padding:6px 10px;font-size:11px;">${s.endDate||'—'}</td>
+        <td style="padding:6px 10px;"><span style="padding:2px 8px;border-radius:3px;font-size:10px;font-weight:700;background:${STATUS_COLORS[s.statusWS||'pending']};">${STATUS_LABELS[s.statusWS||'pending']}</span></td>
+      </tr>`).join('');
+      ganttEl.innerHTML = `<table style="width:100%;border-collapse:collapse;background:white;border-radius:8px;border:1px solid var(--border);"><thead><tr style="background:var(--navy);color:white;"><th style="padding:7px 10px;font-size:10px;text-align:right;">שלב</th><th style="padding:7px 10px;font-size:10px;text-align:right;">שלב-על</th><th style="padding:7px 10px;font-size:10px;">התחלה</th><th style="padding:7px 10px;font-size:10px;">סיום</th><th style="padding:7px 10px;font-size:10px;">סטטוס</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } else {
+      const allD = awd.flatMap(s=>[new Date(s.startDate),new Date(s.endDate)]);
+      const minD = new Date(Math.min(...allD)), maxD = new Date(Math.max(...allD));
+      const span = Math.max((maxD-minD)/86400000,1);
+      let pi=0,lp='';
+      ganttEl.innerHTML = `<div style="background:var(--navy);color:white;display:grid;grid-template-columns:180px 1fr;padding:7px 10px;font-size:10px;font-weight:700;border-radius:8px 8px 0 0;">
+        <div>שלב</div><div style="display:flex;justify-content:space-between;font-size:8px;opacity:0.7;"><span>${minD.toLocaleDateString('he-IL')}</span><span>${maxD.toLocaleDateString('he-IL')}</span></div>
+      </div>` +
+      proj.workStages.filter(s=>s.active).map(s=>{
+        if(s.phase!==lp){pi++;lp=s.phase;}
+        const col=GANTT_COLORS[(pi-1)%GANTT_COLORS.length];
+        const done=s.statusWS==='done', blk=s.statusWS==='blocked', inp=s.statusWS==='inprogress';
+        const barcol=done?'#27ae60':blk?'#e74c3c':inp?'#e67e22':col;
+        if(!s.startDate||!s.endDate) return `<div style="display:grid;grid-template-columns:180px 1fr;background:white;border-bottom:1px solid #f5f5f5;align-items:center;"><div style="padding:5px 10px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${done?'✅ ':''}${s.name}</div><div style="padding:5px;font-size:9px;color:#ccc;font-style:italic;">אין תאריכים</div></div>`;
+        const left=((new Date(s.startDate)-minD)/86400000/span*100).toFixed(1);
+        const w=Math.max(((new Date(s.endDate)-new Date(s.startDate))/86400000/span*100),1).toFixed(1);
+        return `<div style="display:grid;grid-template-columns:180px 1fr;background:white;border-bottom:1px solid #f5f5f5;align-items:center;" onmouseover="this.style.background='#fffdf8'" onmouseout="this.style.background='white'">
+          <div style="padding:5px 10px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${s.name}">${done?'✅ ':inp?'🔄 ':blk?'🚫 ':''}${s.name}</div>
+          <div style="position:relative;height:28px;padding:4px;">
+            <div style="position:absolute;right:${left}%;width:${w}%;height:18px;background:${barcol};border-radius:3px;top:5px;font-size:7px;font-weight:700;color:white;overflow:hidden;padding:0 4px;display:flex;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.15);">${s.name}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  // ── PAYMENTS ──
+  document.getElementById('totalContractPrice').value = tot||'';
+  const totalPct = proj.paymentStages.reduce((a,s)=>a+s.pct,0);
+  document.getElementById('payPctTotal').innerText = `סה"כ: ${totalPct}% ${totalPct!==100?'⚠️':'✅'}`;
+  const today = new Date();
+  document.getElementById('paymentStagesBody').innerHTML = proj.paymentStages.map(s=>{
+    const amt = Math.round(tot*s.pct/100);
+    const [sc,sbg]=s.status==='paid'?['#27ae60','#d4edda']:s.status==='partial'?['#e67e22','#fff3cd']:['#e74c3c','#ffeaea'];
+    const due=s.dueDate?new Date(s.dueDate):null;
+    const ov=due&&s.status!=='paid'&&due<today;
+    return `<tr style="${ov?'background:#fff5f5':''}">
+      <td>${ov?'🔴 ':''}<input style="border:none;font-size:12px;font-family:'Heebo',sans-serif;width:90%;outline:none;background:transparent;" value="${s.name}" onchange="updatePaymentField(${s.id},'name',this.value)"></td>
+      <td style="text-align:center;"><input class="pct-input" type="number" value="${s.pct}" onchange="updatePaymentField(${s.id},'pct',this.value)" min="0" max="100"> <span style="font-size:10px;">%</span></td>
+      <td style="font-weight:700;font-size:13px;">₪${amt.toLocaleString()}</td>
+      <td><input type="date" style="font-size:11px;padding:3px;border:1px solid ${ov?'#e74c3c':'#ddd8ce'};border-radius:4px;" value="${s.dueDate||''}" onchange="updatePaymentField(${s.id},'dueDate',this.value)"></td>
+      <td><select class="stage-status-sel" style="background:${sbg};color:${sc};font-weight:700;" onchange="updatePaymentField(${s.id},'status',this.value)">
+        <option value="pending" ${s.status==='pending'?'selected':''}>⏳ ממתין</option>
+        <option value="partial" ${s.status==='partial'?'selected':''}>🔶 חלקי</option>
+        <option value="paid" ${s.status==='paid'?'selected':''}>✅ שולם</option>
+      </select></td>
+      <td><input type="date" style="font-size:11px;padding:3px;border:1px solid var(--border);border-radius:4px;" value="${s.receivedDate||''}" onchange="updatePaymentField(${s.id},'receivedDate',this.value)"></td>
+      <td><input type="number" placeholder="₪ בפועל" value="${s.paidAmount||''}" onchange="updatePaymentField(${s.id},'paidAmount',this.value)" style="width:80px;padding:3px 5px;border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:'Heebo',sans-serif;color:#27ae60;font-weight:700;"></td>
+      <td><button onclick="deletePaymentStage(${s.id})" style="background:none;border:none;cursor:pointer;opacity:0.3;font-size:14px;">🗑️</button></td>
+    </tr>`;
+  }).join('');
+
+  // ── NOTES ──
+  const fl = {client:'🏠 לקוח', contractor:'🔨 קבלן', supervisor:'👷 מפקח', internal:'📝 פנימי'};
+  const fc = {client:'#e3f2fd', contractor:'#fce4ec', supervisor:'#e8f5e9', internal:'#fff8e1'};
+  document.getElementById('notesLogBody').innerHTML = !proj.notes?.length
+    ? '<div style="padding:24px;text-align:center;color:#bbb;font-size:12px;">אין הערות עדיין</div>'
+    : proj.notes.map(n=>`<div class="note-entry"><span class="note-from" style="background:${fc[n.from]||'#eee'};">${fl[n.from]||n.from}</span><span class="note-text">${n.text}</span><span class="note-date">${n.date}</span></div>`).join('');
+
+  // Fill print headers
+  ['Contacts','Finance','Log'].forEach(sec => {
+    const b = document.getElementById('printBrand'+sec);
+    const r = document.getElementById('printProj'+sec);
+    if(b) b.innerText = brandName;
+    if(r) r.innerText = 'פרויקט: '+proj.name;
+  });
+
+  // Render finance sub-tabs if visible
+  if(currentProjSection === 'finance') renderFinanceTabs();
+}
+
+
+// ══════════════════════════════════════════
+// FINANCE TABS
+// ══════════════════════════════════════════
+let currentFinTab = 'payments';
+function showFinTab(tab) {
+  currentFinTab = tab;
+  ['payments','extras','received'].forEach(t => {
+    const el = document.getElementById('fin-'+t);
+    const btn = document.getElementById('ftab-'+t);
+    if(el) el.style.display = t===tab ? 'block' : 'none';
+    if(btn) {
+      btn.style.color = t===tab ? 'var(--accent)' : '#888';
+      btn.style.borderBottomColor = t===tab ? 'var(--accent)' : 'transparent';
+    }
+  });
+  renderFinanceTabs();
+}
+
+function renderFinanceTabs() {
+  const proj = getActiveProj(); if(!proj) return;
+  renderExtras(proj);
+  renderReceived(proj);
+}
+
+// ── EXTRAS (change orders) ──
+function addExtra() {
+  const proj = getActiveProj(); if(!proj) return;
+  if(!proj.extras) proj.extras = [];
+  proj.extras.push({ id:Date.now(), desc:'תוספת חדשה', type:'תוספת', amount:0, date:new Date().toISOString().split('T')[0], status:'ממתין', note:'' });
+  saveProjMgmt();
+  showFinTab('extras');
+}
+
+function updateExtra(id, field, val) {
+  const proj = getActiveProj(); if(!proj||!proj.extras) return;
+  const e = proj.extras.find(e=>e.id===id); if(!e) return;
+  e[field] = field==='amount' ? parseFloat(val)||0 : val;
+  saveProjMgmt();
+}
+
+function deleteExtra(id) {
+  const proj = getActiveProj(); if(!proj) return;
+  proj.extras = (proj.extras||[]).filter(e=>e.id!==id);
+  saveProjMgmt();
+}
+
+function renderExtras(proj) {
+  const tbody = document.getElementById('extrasBody'); if(!tbody) return;
+  const extras = proj.extras || [];
+  const typeColors = { 'תוספת':'#e8f5e9', 'שינוי':'#fff3e0', 'הנחה':'#fce4ec', 'זיכוי':'#e3f2fd', 'קנס':'#f3e5f5' };
+  tbody.innerHTML = extras.map(e => {
+    const isNeg = e.type==='הנחה'||e.type==='זיכוי';
+    const amtColor = isNeg ? '#e74c3c' : '#27ae60';
+    return `<tr>
+      <td><input style="border:none;font-size:12px;font-family:'Heebo',sans-serif;width:100%;outline:none;background:transparent;" value="${e.desc}" onchange="updateExtra(${e.id},'desc',this.value)"></td>
+      <td>
+        <select onchange="updateExtra(${e.id},'type',this.value)" style="padding:3px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:'Heebo',sans-serif;background:${typeColors[e.type]||'white'};">
+          ${['תוספת','שינוי','הנחה','זיכוי','קנס'].map(t=>`<option value="${t}" ${e.type===t?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </td>
+      <td style="font-weight:700;color:${amtColor};">
+        ${isNeg?'-':'+'}<input type="number" value="${e.amount}" onchange="updateExtra(${e.id},'amount',this.value)" style="width:70px;border:none;font-size:12px;font-weight:700;color:${amtColor};font-family:'Heebo',sans-serif;outline:none;background:transparent;">
+      </td>
+      <td><input type="date" value="${e.date||''}" onchange="updateExtra(${e.id},'date',this.value)" style="font-size:11px;padding:3px;border:1px solid var(--border);border-radius:4px;"></td>
+      <td>
+        <select onchange="updateExtra(${e.id},'status',this.value)" style="padding:3px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:'Heebo',sans-serif;">
+          ${['ממתין','אושר','בוצע','בוטל'].map(s=>`<option value="${s}" ${e.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td><input style="border:none;font-size:11px;font-family:'Heebo',sans-serif;width:100%;outline:none;background:transparent;color:#666;" placeholder="הערה..." value="${e.note||''}" onchange="updateExtra(${e.id},'note',this.value)"></td>
+      <td><button onclick="deleteExtra(${e.id})" style="background:none;border:none;cursor:pointer;opacity:0.3;font-size:14px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.3'">🗑️</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="padding:16px;text-align:center;color:#bbb;font-size:12px;">אין תוספות עדיין — לחץ + הוסף תוספת</td></tr>';
+
+  // Summary
+  const sum = document.getElementById('extrasSummary'); if(!sum) return;
+  const approved = extras.filter(e=>e.status!=='בוטל');
+  const adds = approved.filter(e=>e.type!=='הנחה'&&e.type!=='זיכוי').reduce((a,e)=>a+e.amount,0);
+  const deds = approved.filter(e=>e.type==='הנחה'||e.type==='זיכוי').reduce((a,e)=>a+e.amount,0);
+  const net = adds - deds;
+  const baseTotal = proj.totalPrice||0;
+  sum.innerHTML = `<div style="display:flex;gap:20px;flex-wrap:wrap;">
+    <span>➕ תוספות: <strong style="color:#27ae60;">₪${adds.toLocaleString()}</strong></span>
+    <span>➖ הנחות/זיכויים: <strong style="color:#e74c3c;">₪${deds.toLocaleString()}</strong></span>
+    <span>📊 נטו שינויים: <strong style="color:${net>=0?'#27ae60':'#e74c3c'};">${net>=0?'+':''}₪${net.toLocaleString()}</strong></span>
+    <span style="border-right:2px solid #ddd;padding-right:20px;">💰 סה"כ מתוקן: <strong style="color:var(--navy);font-size:14px;">₪${(baseTotal+net).toLocaleString()}</strong></span>
+  </div>`;
+}
+
+// ── RECEIVED PAYMENTS ──
+function addReceivedPayment() {
+  const proj = getActiveProj(); if(!proj) return;
+  if(!proj.received) proj.received = [];
+  proj.received.push({ id:Date.now(), desc:'תשלום מלקוח', amount:0, date:new Date().toISOString().split('T')[0], method:'העברה בנקאית', note:'' });
+  saveProjMgmt();
+  showFinTab('received');
+}
+
+function updateReceived(id, field, val) {
+  const proj = getActiveProj(); if(!proj||!proj.received) return;
+  const r = proj.received.find(r=>r.id===id); if(!r) return;
+  r[field] = field==='amount' ? parseFloat(val)||0 : val;
+  saveProjMgmt();
+}
+
+function deleteReceived(id) {
+  const proj = getActiveProj(); if(!proj) return;
+  proj.received = (proj.received||[]).filter(r=>r.id!==id);
+  saveProjMgmt();
+}
+
+function renderReceived(proj) {
+  const tbody = document.getElementById('receivedBody'); if(!tbody) return;
+  const received = proj.received || [];
+  const methods = ['העברה בנקאית','צ׳ק','מזומן','ביט','פייבוקס','אשראי','אחר'];
+
+  if (received.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:20px;text-align:center;color:#bbb;font-size:12px;">
+      אין תשלומים — סמן "שולם" בשלבי תשלום והם יופיעו כאן אוטומטית
+    </td></tr>`;
+  } else {
+    tbody.innerHTML = received.map(r => {
+      const isAuto = r._auto;
+      const rowBg = isAuto ? '#fafff9' : 'white';
+      const autoBadge = isAuto
+        ? `<span style="font-size:8px;background:#d4edda;color:#155724;padding:1px 5px;border-radius:3px;font-weight:700;margin-right:4px;">אוטו׳</span>`
+        : `<span style="font-size:8px;background:#e3f2fd;color:#0d47a1;padding:1px 5px;border-radius:3px;font-weight:700;margin-right:4px;">ידני</span>`;
+      return `<tr style="background:${rowBg};">
+        <td style="padding:4px 8px;">
+          ${autoBadge}
+          <input style="border:none;font-size:12px;font-family:'Heebo',sans-serif;width:calc(100% - 50px);outline:none;background:transparent;" value="${(r.desc||'').replace(/"/g,'&quot;')}" onchange="updateReceived(${r.id},'desc',this.value)">
+        </td>
+        <td style="font-weight:800;color:#27ae60;font-size:13px;padding:4px 8px;">
+          ₪<input type="number" value="${r.amount||0}" onchange="updateReceived(${r.id},'amount',this.value)" style="width:80px;border:none;font-size:13px;font-weight:800;color:#27ae60;font-family:'Heebo',sans-serif;outline:none;background:transparent;">
+        </td>
+        <td style="padding:4px 8px;">
+          <input type="date" value="${r.date||''}" onchange="updateReceived(${r.id},'date',this.value)" style="font-size:11px;padding:3px;border:1px solid var(--border);border-radius:4px;">
+        </td>
+        <td style="padding:4px 8px;">
+          <select onchange="updateReceived(${r.id},'method',this.value)" style="padding:3px 5px;border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:'Heebo',sans-serif;">
+            ${methods.map(m=>`<option value="${m}" ${r.method===m?'selected':''}>${m}</option>`).join('')}
+          </select>
+        </td>
+        <td style="padding:4px 8px;">
+          <input style="border:none;font-size:11px;font-family:'Heebo',sans-serif;width:100%;outline:none;background:transparent;color:#666;" placeholder="הערה..." value="${(r.note||'').replace(/"/g,'&quot;')}" onchange="updateReceived(${r.id},'note',this.value)">
+        </td>
+        <td style="padding:4px 8px;">
+          <button onclick="deleteReceived(${r.id})" title="${isAuto?'מחיקה תסיר רק מרשימה זו — הסטטוס בשלבים לא ישתנה':'מחק'}" style="background:none;border:none;cursor:pointer;opacity:0.3;font-size:14px;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.3'">🗑️</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  const sum = document.getElementById('receivedSummary'); if(!sum) return;
+  const totalReceived = received.reduce((a,r)=>a+(parseFloat(r.amount)||0),0);
+  const extrasNet = (proj.extras||[]).filter(e=>e.status!=='בוטל')
+    .reduce((a,e)=>a+((e.type==='הנחה'||e.type==='זיכוי')?-e.amount:e.amount),0);
+  const contractTotal = (proj.totalPrice||0) + extrasNet;
+  const balance = contractTotal - totalReceived;
+  const paidPct = contractTotal ? Math.round(totalReceived/contractTotal*100) : 0;
+
+  sum.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:8px;">
+      <div style="text-align:center;background:white;border-radius:8px;padding:10px;border:1px solid #d4edda;">
+        <div style="font-size:9px;color:#888;font-weight:700;margin-bottom:3px;">✅ סה"כ שהתקבל</div>
+        <div style="font-size:20px;font-weight:800;color:#27ae60;">₪${totalReceived.toLocaleString()}</div>
+      </div>
+      <div style="text-align:center;background:white;border-radius:8px;padding:10px;border:1px solid #ddd;">
+        <div style="font-size:9px;color:#888;font-weight:700;margin-bottom:3px;">💵 הסכם מתוקן</div>
+        <div style="font-size:20px;font-weight:800;color:#1a2b3c;">₪${contractTotal.toLocaleString()}</div>
+      </div>
+      <div style="text-align:center;background:white;border-radius:8px;padding:10px;border:1px solid ${balance>0?'#fde':'#d4edda'};">
+        <div style="font-size:9px;color:#888;font-weight:700;margin-bottom:3px;">${balance>0?'⏳ יתרה לגביה':'✅ שולם במלואו'}</div>
+        <div style="font-size:20px;font-weight:800;color:${balance>0?'#e74c3c':'#27ae60'};">₪${Math.abs(balance).toLocaleString()}</div>
+      </div>
+      <div style="text-align:center;background:white;border-radius:8px;padding:10px;border:1px solid #ddd;">
+        <div style="font-size:9px;color:#888;font-weight:700;margin-bottom:3px;">📊 % שנגבה</div>
+        <div style="font-size:20px;font-weight:800;color:#3498db;">${paidPct}%</div>
+        <div style="background:#eee;border-radius:10px;height:4px;margin-top:4px;"><div style="width:${paidPct}%;height:4px;background:#27ae60;border-radius:10px;"></div></div>
+      </div>
+    </div>`;
+}
+
+// Override renderProjMgmt's finance section to also render tabs
+const _origSaveProjMgmt = saveProjMgmt;
+
+// ══════════════════════════════════════════
+// PRINT DIALOG
+// ══════════════════════════════════════════
+function openProjPrintDialog() {
+  const proj = getActiveProj();
+  if (!proj) { alert('אין פרויקט פעיל'); return; }
+  // Remove any existing dialog
+  document.getElementById('projPrintDlg')?.remove();
+  
+  const dlg = document.createElement('div');
+  dlg.id = 'projPrintDlg';
+  dlg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  dlg.innerHTML = `
+    <div style="background:white;border-radius:14px;padding:28px 32px;width:380px;font-family:'Heebo',sans-serif;direction:rtl;box-shadow:0 24px 80px rgba(0,0,0,0.3);">
+      <div style="font-size:18px;font-weight:800;color:#1a2b3c;margin-bottom:4px;">🖨️ הדפסת ניהול פרויקט</div>
+      <div style="font-size:12px;color:#888;margin-bottom:20px;">${proj.name} — כל חלק בעמוד נפרד</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px;">
+        ${[
+          ['pd-contacts','👥 אנשי קשר',true],
+          ['pd-finance','💰 שלבי תשלום',true],
+          ['pd-extras','➕ תוספות ושינויים',false],
+          ['pd-received','✅ תשלומים שהתקבלו',false],
+          ['pd-stages','📊 שלבי עבודה',false],
+          ['pd-log','💬 יומן תקשורת',false],
+          ['pd-ptasks','✅ משימות הפרויקט',false],
+        ].map(([id,label,checked])=>`
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:9px 13px;border:1.5px solid #e0dcd6;border-radius:8px;user-select:none;" onmouseover="this.style.borderColor='#c8a96e'" onmouseout="this.style.borderColor='#e0dcd6'">
+            <input type="checkbox" id="${id}" ${checked?'checked':''} style="width:16px;height:16px;accent-color:#c8a96e;cursor:pointer;">
+            <span style="font-size:13px;font-weight:600;">${label}</span>
+          </label>`).join('')}
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="doProjPrint()" style="flex:1;background:#1a2b3c;color:white;border:none;padding:12px;border-radius:7px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Heebo',sans-serif;">🖨️ הדפס</button>
+        <button onclick="document.getElementById('projPrintDlg').remove()" style="background:#f0ece4;color:#555;border:none;padding:12px 18px;border-radius:7px;font-size:13px;cursor:pointer;font-family:'Heebo',sans-serif;">ביטול</button>
+      </div>
+    </div>`;
+  document.body.appendChild(dlg);
+}
+
+function doProjPrint() {
+  const proj = getActiveProj(); if(!proj) return;
+  const want = {
+    contacts: document.getElementById('pd-contacts')?.checked,
+    finance:  document.getElementById('pd-finance')?.checked,
+    extras:   document.getElementById('pd-extras')?.checked,
+    received: document.getElementById('pd-received')?.checked,
+    stages:   document.getElementById('pd-stages')?.checked,
+    log:      document.getElementById('pd-log')?.checked,
+    ptasks:   document.getElementById('pd-ptasks')?.checked,
+  };
+  document.getElementById('projPrintDlg')?.remove();
+  if (!Object.values(want).some(Boolean)) { alert('יש לבחור לפחות אחד'); return; }
+
+  const GOLD='#c8a96e', NAVY='#1a2b3c';
+  const brand = brandName||'AVIV ARCHIDESIGN';
+  const typeLabel = {renovation:'שיפוץ עם קבלן',interior:'עיצוב פנים',permit:'תכנון+היתר',extension:'תוספת בנייה',custom:proj.customType||'מותאם'}[proj.type]||proj.type;
+
+  function hdr(title) {
+    return `<div style="display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5px;margin-bottom:10px;border-bottom:2.5px solid ${GOLD};">
+      <div style="font-size:9px;color:#666;line-height:1.6;">058-7006008<br>WWW.AVIVARCHIDESIGN.CO.IL</div>
+      <div style="text-align:right;"><div style="font-size:20px;font-weight:900;color:${NAVY};letter-spacing:2px;">${brand}</div>
+      <div style="font-size:9px;color:#555;font-weight:600;">פרויקט: ${proj.name} | ${typeLabel}</div></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+      <div style="font-size:20px;font-weight:800;border:2px solid #111;padding:5px 28px;background:#f0f0f0;min-width:200px;text-align:center;">${title}</div>
+    </div>`;
+  }
+
+  let html = '';
+
+  // ── CONTACTS ──
+  if(want.contacts) {
+    const ROLE_META = {client:{label:'לקוח',icon:'🏠',color:'#2980b9'},contractor:{label:'קבלן מבצע',icon:'🔨',color:'#e74c3c'},supervisor:{label:'מפקח',icon:'👷',color:'#27ae60'},sub:{label:'קבלן משנה',icon:'⚡',color:'#9b59b6'}};
+    const cards = (proj.contactsList||[]).map(ct=>{
+      const meta = ROLE_META[ct.role]||{label:ct.label||ct.role,icon:'👤',color:'#555'};
+      const flds = Object.entries(ct.fields||{}).filter(([k,v])=>v).map(([k,v])=>`<div style="margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid #f0f0f0;"><span style="font-size:8px;color:#999;font-weight:700;display:block;">${k}</span><span style="font-size:11px;font-weight:600;">${v}</span></div>`).join('');
+      const extras = (ct.extra||[]).filter(e=>e.value).map(e=>`<div style="margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid #f0f0f0;"><span style="font-size:8px;color:#999;font-weight:700;display:block;">${e.label}</span><span style="font-size:11px;font-weight:600;">${e.value}</span></div>`).join('');
+      return `<div style="border:1px solid #ddd;border-top:3px solid ${meta.color};border-radius:6px;padding:12px;break-inside:avoid;">
+        <div style="font-size:9px;font-weight:800;color:${meta.color};letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">${meta.icon} ${meta.label}</div>
+        ${flds}${extras}
+      </div>`;
+    }).join('');
+    html += `<div class="page">${hdr('אנשי קשר')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">${cards||'<div style="color:#bbb;">אין אנשי קשר</div>'}</div></div>`;
+  }
+
+  // ── PAYMENT STAGES ──
+  if(want.finance) {
+    const tot = proj.totalPrice||0;
+    const extras_net = (proj.extras||[]).filter(e=>e.status!=='בוטל').reduce((a,e)=>a+(e.type==='הנחה'||e.type==='זיכוי'?-e.amount:e.amount),0);
+    const grandTotal = tot + extras_net;
+    const todayD = new Date();
+    const rows = (proj.paymentStages||[]).map(s=>{
+      const amt = Math.round(tot*s.pct/100);
+      const [sc,sbg] = s.status==='paid'?['#27ae60','#d4edda']:s.status==='partial'?['#e67e22','#fff3cd']:['#e74c3c','#ffeaea'];
+      const due = s.dueDate?new Date(s.dueDate):null;
+      const ov = due&&s.status!=='paid'&&due<todayD;
+      return `<tr style="${ov?'background:#fff5f5':''}">
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${ov?'🔴 ':''}${s.name}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:center;font-size:10px;">${s.pct}%</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-weight:700;font-size:11px;">₪${amt.toLocaleString()}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${s.dueDate||'---'}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;"><span style="background:${sbg};color:${sc};padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;">${s.status==='paid'?'שולם ✅':s.status==='partial'?'חלקי':'ממתין'}</span></td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${s.receivedDate||'---'}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;color:#27ae60;font-weight:700;">${s.paidAmount?'₪'+parseFloat(s.paidAmount).toLocaleString():''}</td>
+      </tr>`;
+    }).join('');
+    const paid = (proj.paymentStages||[]).filter(s=>s.status==='paid').reduce((a,s)=>a+(tot*s.pct/100),0);
+    html += `<div class="page">${hdr('תשלומים')}
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+        ${[['הסכם בסיסי','₪'+tot.toLocaleString(),'#1a2b3c'],['נטו שינויים',(extras_net>=0?'+':'')+'₪'+Math.abs(extras_net).toLocaleString(),extras_net>=0?'#27ae60':'#e74c3c'],['סה"כ מתוקן','₪'+grandTotal.toLocaleString(),'#c8a96e']]
+          .map(([l,v,c])=>`<div style="border:1px solid #ddd;border-radius:6px;padding:10px;text-align:center;"><div style="font-size:8.5px;color:#888;font-weight:700;margin-bottom:3px;">${l}</div><div style="font-size:17px;font-weight:800;color:${c};">${v}</div></div>`).join('')}
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <thead><tr style="background:${NAVY};color:white;">
+          <th style="padding:6px 8px;text-align:right;">שלב</th>
+          <th style="padding:6px 8px;text-align:center;">%</th>
+          <th style="padding:6px 8px;text-align:right;">סכום</th>
+          <th style="padding:6px 8px;text-align:right;">תאריך יעד</th>
+          <th style="padding:6px 8px;text-align:right;">סטטוס</th>
+          <th style="padding:6px 8px;text-align:right;">תאריך קבלה</th>
+          <th style="padding:6px 8px;text-align:right;">שולם בפועל</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }
+
+  // ── EXTRAS ──
+  if(want.extras) {
+    const extras = proj.extras||[];
+    const rows = extras.map(e=>{
+      const isNeg = e.type==='הנחה'||e.type==='זיכוי';
+      return `<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${e.desc}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${e.type}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-weight:700;font-size:11px;color:${isNeg?'#e74c3c':'#27ae60'};">${isNeg?'-':'+'}₪${parseFloat(e.amount||0).toLocaleString()}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${e.date||'---'}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${e.status}</td>
+        <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;color:#888;">${e.note||''}</td></tr>`;
+    }).join('');
+    const net = extras.filter(e=>e.status!=='בוטל').reduce((a,e)=>a+(e.type==='הנחה'||e.type==='זיכוי'?-e.amount:e.amount),0);
+    html += `<div class="page">${hdr('תוספות ושינויים')}
+      <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <thead><tr style="background:${NAVY};color:white;">
+          <th style="padding:6px 8px;text-align:right;">תיאור</th><th style="padding:6px 8px;">סוג</th>
+          <th style="padding:6px 8px;">סכום</th><th style="padding:6px 8px;">תאריך</th>
+          <th style="padding:6px 8px;">סטטוס</th><th style="padding:6px 8px;">הערה</th>
+        </tr></thead>
+        <tbody>${rows||'<tr><td colspan="6" style="padding:12px;text-align:center;color:#bbb;">אין תוספות</td></tr>'}</tbody>
+      </table>
+      <div style="margin-top:12px;padding:10px 14px;background:#f8f6f0;border-radius:6px;font-weight:700;font-size:12px;">
+        נטו שינויים: <span style="color:${net>=0?'#27ae60':'#e74c3c'};">${net>=0?'+':''}₪${Math.abs(net).toLocaleString()}</span>
+      </div>
+    </div>`;
+  }
+
+  // ── RECEIVED ──
+  if(want.received) {
+    const rec = proj.received||[];
+    const rows = rec.map(r=>`<tr>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${r.desc}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-weight:800;font-size:12px;color:#27ae60;">₪${parseFloat(r.amount||0).toLocaleString()}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${r.date||'---'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${r.method||''}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;color:#888;">${r.note||''}</td>
+    </tr>`).join('');
+    const total = rec.reduce((a,r)=>a+parseFloat(r.amount||0),0);
+    html += `<div class="page">${hdr('תשלומים שהתקבלו')}
+      <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <thead><tr style="background:${NAVY};color:white;">
+          <th style="padding:6px 8px;text-align:right;">תיאור</th><th style="padding:6px 8px;">סכום</th>
+          <th style="padding:6px 8px;">תאריך</th><th style="padding:6px 8px;">אמצעי</th><th style="padding:6px 8px;">הערה</th>
+        </tr></thead>
+        <tbody>${rows||'<tr><td colspan="5" style="padding:12px;text-align:center;color:#bbb;">אין תשלומים</td></tr>'}</tbody>
+      </table>
+      <div style="margin-top:12px;padding:10px 14px;background:#edfbf3;border-radius:6px;font-weight:800;font-size:14px;color:#27ae60;">
+        ✅ סה"כ שהתקבל: ₪${total.toLocaleString()}
+      </div>
+    </div>`;
+  }
+
+  // ── STAGES ──
+  if(want.stages) {
+    const srows = (proj.workStages||[]).filter(s=>s.active).map(s=>`<tr>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;font-weight:600;">${s.name}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:9px;color:#888;">${s.phase}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${s.startDate||'---'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${s.endDate||'---'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;"><span style="padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;background:${({pending:'#e0e0e0',inprogress:'#fff3cd',done:'#d4edda',blocked:'#fde'})[s.statusWS||'pending']||'#eee'};">${({pending:'ממתין',inprogress:'בתהליך',done:'הושלם ✅',blocked:'בלוק'})[s.statusWS||'pending']}</span></td>
+    </tr>`).join('');
+    html += `<div class="page">${hdr('שלבי עבודה')}
+      <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <thead><tr style="background:${NAVY};color:white;"><th style="padding:6px 8px;text-align:right;">שלב</th><th style="padding:6px 8px;text-align:right;">שלב-על</th><th style="padding:6px 8px;">התחלה</th><th style="padding:6px 8px;">סיום</th><th style="padding:6px 8px;">סטטוס</th></tr></thead>
+        <tbody>${srows||'<tr><td colspan="5" style="padding:12px;text-align:center;color:#bbb;">אין שלבים</td></tr>'}</tbody>
+      </table>
+    </div>`;
+  }
+
+  // ── LOG ──
+  if(want.log) {
+    const fl = {client:'🏠 לקוח',contractor:'🔨 קבלן',supervisor:'👷 מפקח',internal:'📝 פנימי'};
+    const fc = {client:'#e3f2fd',contractor:'#fce4ec',supervisor:'#e8f5e9',internal:'#fff8e1'};
+    const lrows = (proj.notes||[]).map(n=>`<tr>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;"><span style="background:${fc[n.from]||'#eee'};padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;">${fl[n.from]||n.from}</span></td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${n.text}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:9px;color:#888;white-space:nowrap;">${n.date}</td>
+    </tr>`).join('');
+    html += `<div class="page">${hdr('יומן תקשורת')}
+      <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <thead><tr style="background:${NAVY};color:white;"><th style="padding:6px 8px;width:90px;">מאת</th><th style="padding:6px 8px;text-align:right;">הערה</th><th style="padding:6px 8px;width:75px;">תאריך</th></tr></thead>
+        <tbody>${lrows||'<tr><td colspan="3" style="padding:12px;text-align:center;color:#bbb;">אין הערות</td></tr>'}</tbody>
+      </table>
+    </div>`;
+  }
+
+  // ── PROJ TASKS ──
+  if(want.ptasks) {
+    const prioColors = {'דחוף':'#e74c3c','בינוני':'#e67e22','רגיל':'#27ae60'};
+    const statusLabels = {pending:'ממתין',working:'🔄 בתהליך',done:'✅ בוצע'};
+
+    // ── קרא את הסינון הפעיל מהממשק ──
+    const getF = id => { const el=document.getElementById(id); return el?el.value:'all'; };
+    const fStatus   = getF('ptaskFilterStatus');
+    const fBuilding = getF('ptaskFilterBuilding');
+    const fCons     = getF('ptaskFilterCons');
+    const fPrio     = getF('ptaskFilterPrio');
+
+    // ── החל את אותו סינון בדיוק כמו בתצוגה ──
+    let tasks = (proj.projTasks||[]);
+    if (fStatus === 'active') tasks = tasks.filter(t => t.status !== 'done');
+    else if (fStatus === 'done') tasks = tasks.filter(t => t.status === 'done');
+    if (fBuilding !== 'all') tasks = tasks.filter(t => t.building === fBuilding);
+    if (fCons !== 'all') tasks = tasks.filter(t => (t.cons||[]).includes(fCons));
+    if (fPrio !== 'all') tasks = tasks.filter(t => t.priority === fPrio);
+
+    // ── מיון זהה לתצוגה ──
+    tasks = [...tasks].sort((a,b)=>{
+      if(a.status==='done'&&b.status!=='done')return 1;
+      if(b.status==='done'&&a.status!=='done')return-1;
+      const po={'דחוף':0,'בינוני':1,'רגיל':2};
+      return (po[a.priority]||2)-(po[b.priority]||2);
+    });
+
+    // ── תווית סינון לכותרת ──
+    const filterParts = [];
+    if (fStatus !== 'all') filterParts.push({pending:'ממתינות',active:'פעילות',done:'שבוצעו'}[fStatus]||fStatus);
+    if (fBuilding !== 'all') filterParts.push('בניין ' + fBuilding);
+    if (fCons !== 'all') filterParts.push(fCons);
+    if (fPrio !== 'all') filterParts.push(fPrio);
+    const filterLabel = filterParts.length ? ' | סינון: ' + filterParts.join(' · ') : '';
+
+    const trows = tasks.map(t=>`<tr style="${t.status==='done'?'opacity:0.55;':''}">
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:11px;${t.status==='done'?'text-decoration:line-through;':''}">${t.desc}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;color:#1a2b3c;font-weight:600;">${t.building||'-'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${t.apt||'-'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:9px;color:#666;">${(t.cons||[]).join(', ')||'-'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;"><span style="background:${prioColors[t.priority]||'#27ae60'}22;color:${prioColors[t.priority]||'#27ae60'};padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;">${t.priority||'רגיל'}</span></td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${t.date||'---'}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;">${statusLabels[t.status]||t.status}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid #eee;font-size:10px;color:#888;">${t.notes||''}</td>
+    </tr>`).join('');
+    const done=tasks.filter(t=>t.status==='done').length;
+    const total=tasks.length;
+    html+=`<div class="page">${hdr('משימות הפרויקט' + filterLabel)}
+      <div style="display:flex;gap:16px;margin-bottom:12px;font-size:11px;flex-wrap:wrap;">
+        <span>📋 <strong>${total}</strong> משימות מוצגות</span>
+        <span>✅ <strong>${done}</strong> בוצעו</span>
+        <span>⏳ <strong>${total-done}</strong> ממתינות</span>
+        ${filterParts.length ? `<span style="background:#1a2b3c;color:#c8a96e;padding:2px 10px;border-radius:4px;font-weight:700;">🔍 ${filterParts.join(' · ')}</span>` : ''}
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <thead><tr style="background:${NAVY};color:white;">
+          <th style="padding:6px 8px;text-align:right;">משימה</th>
+          <th style="padding:6px 8px;text-align:right;">בניין</th>
+          <th style="padding:6px 8px;text-align:right;">דירה</th>
+          <th style="padding:6px 8px;text-align:right;">יועצים</th>
+          <th style="padding:6px 8px;">דחיפות</th>
+          <th style="padding:6px 8px;">תאריך</th>
+          <th style="padding:6px 8px;">סטטוס</th>
+          <th style="padding:6px 8px;text-align:right;">הערות</th>
+        </tr></thead>
+        <tbody>${trows||'<tr><td colspan="8" style="padding:12px;text-align:center;color:#bbb;">אין משימות לפי סינון זה</td></tr>'}</tbody>
+      </table>
+    </div>`;
+  }
+
+  if(!html) { alert('אין מה להדפיס'); return; }
+
+  const win = window.open('','_blank');
+  if(!win){alert('יש לאפשר פתיחת חלונות');return;}
+  win.document.write(`<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="UTF-8">
+<title>${brand} | ${proj.name}</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Heebo',Arial,sans-serif;background:#ddd;direction:rtl;padding-top:56px;}
+.page{width:210mm;min-height:297mm;padding:13mm;background:white;margin:0 auto 20px;page-break-after:always;}
+.page:last-child{page-break-after:auto;margin-bottom:80px;}
+table{border-collapse:collapse;width:100%;}
+.pbar{position:fixed;top:0;left:0;right:0;height:48px;background:#1a2b3c;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:999;font-family:'Heebo',Arial,sans-serif;}
+.pbar-title{color:#c8a96e;font-weight:700;font-size:13px;}
+.pbar-btn{background:#c8a96e;color:#1a2b3c;border:none;padding:8px 22px;border-radius:4px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Heebo',Arial,sans-serif;}
+@page{size:A4 portrait;margin:0;}
+@media print{body{background:white;padding:0;}.pbar{display:none;}.page{margin:0;width:100%;padding:12mm;}}
+</style></head><body>
+<div class="pbar">
+  <span class="pbar-title">${brand} | ${proj.name}</span>
+  <button class="pbar-btn" onclick="window.print()">🖨️ הדפסה / PDF</button>
+</div>
+${html}
+</body></html>`);
+  win.document.close();
+}
+
+function exportProjMgmt() {
+  const blob = new Blob([JSON.stringify(projMgmtDB)], {type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Aviv_ProjMgmt_Backup.json'; a.click();
+}
+
+
+
+// Keep old stubs for compatibility
+function updateContact(role,field,val){} 
+function updateWorkStageField2(sid,f,v){}
+function addCustomContact(r){}
+function deleteExtraContactField(r,i){}
+function updateExtraContact(r,i,v){}
+
+// Add smart import detection for proj mgmt
+const origHandleSmartImport = handleSmartImport;
+// Extend smart import
+document.getElementById('smartImportFile').removeEventListener('change', ()=>{});
+document.getElementById('smartImportFile').onchange = function(e) {
+  closeImportModal();
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.projects && data.consultants !== undefined) {
+        tasksDB = data; saveTasksDB(); switchApp('tasks'); alert('✅ גיבוי משימות נטען!');
+      } else if (data.projects && data.projects[0]?.workStages !== undefined) {
+        projMgmtDB = data; saveProjMgmt(); switchApp('proj'); alert('✅ גיבוי ניהול פרויקט נטען!');
+      } else if (data.rooms !== undefined || (Array.isArray(data) && data[0]?.rooms !== undefined)) {
+        if (Array.isArray(data)) qtyProjects.push(...data); else { qtyProjects.push(data); currentQtyProjectId = data.id; }
+        saveQtyDB(); switchApp('qty'); alert('✅ גיבוי כמויות נטען!');
+      } else { alert('⚠️ לא ניתן לזהות את סוג הגיבוי.'); }
+    } catch(err) { alert('שגיאה: ' + err.message); }
+  };
+  reader.readAsText(e.target.files[0]);
+  e.target.value = '';
+};
+
+// Section tabs style
+document.head.insertAdjacentHTML('beforeend', `<style>
+.proj-sec-tab { padding:8px 16px; border:none; background:transparent; cursor:pointer; font-size:12px; font-weight:600; color:var(--text-muted); border-bottom:2px solid transparent; margin-bottom:-1px; font-family:'Heebo',sans-serif; transition:0.2s; }
+.proj-sec-tab:hover { color:var(--navy); }
+.proj-sec-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+</style>`);
+
+renderProjMgmt();
+</script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCrVYbyL-U6UMSzj83v3C7nIP-OadkV9Cw",
+  authDomain: "project-manager-57405.firebaseapp.com",
+  databaseURL: "https://project-manager-57405-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "project-manager-57405",
+  storageBucket: "project-manager-57405.firebasestorage.app",
+  messagingSenderId: "505727282049",
+  appId: "1:505727282049:web:2dba8becdde7bb68e45680"
+});
+const rtdb = firebase.database();
+
+function setSyncStatus(s) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.innerText = s==='ok'?'☁️ מסונכרן':s==='syncing'?'🔄 שומר...':'❌ שגיאה';
+  el.style.color = s==='ok'?'#27ae60':s==='syncing'?'#c8a96e':'#e74c3c';
+}
+
+window.fbSave = function(key, data) {
+  setSyncStatus('syncing');
+  rtdb.ref(key).set({data: JSON.stringify(data)})
+    .then(()=>setSyncStatus('ok'))
+    .catch(e=>{console.error(e);setSyncStatus('error');});
+};
+
+window.addEventListener('load', function() {
+  setSyncStatus('syncing');
+  rtdb.ref('/').once('value').then(function(snap) {
+    const val = snap.val() || {};
+
+    if (val.tasksDB && val.tasksDB.data) {
+      const f = JSON.parse(val.tasksDB.data);
+      Object.keys(tasksDB).forEach(k => delete tasksDB[k]);
+      Object.assign(tasksDB, f);
+      localStorage.setItem('aviv_final_safe_storage', val.tasksDB.data);
+      renderTasks();
+    }
+    if (val.projMgmtDB && val.projMgmtDB.data) {
+      const f = JSON.parse(val.projMgmtDB.data);
+      Object.keys(projMgmtDB).forEach(k => delete projMgmtDB[k]);
+      Object.assign(projMgmtDB, f);
+      localStorage.setItem('aviv_proj_mgmt', val.projMgmtDB.data);
+      renderProjMgmt();
+    }
+    if (val.qtyDB && val.qtyDB.data) {
+      const q = JSON.parse(val.qtyDB.data);
+      qtyProjects.length = 0;
+      q.projects.forEach(p => qtyProjects.push(p));
+      currentQtyProjectId = q.currentId;
+      renderQty();
+    }
+    if (val.brand && val.brand.name) {
+      brandName = val.brand.name;
+      localStorage.setItem('avivSuite_brand', val.brand.name);
+      const el = document.getElementById('brandNameDisplay');
+      if (el) el.innerText = val.brand.name;
+    }
+
+    setSyncStatus('ok');
+
+    // Real-time listeners
+    rtdb.ref('tasksDB').on('value', function(snap) {
+      if (!snap.exists()) return;
+      const f = JSON.parse(snap.val().data);
+      if (JSON.stringify(f) === JSON.stringify(tasksDB)) return;
+      Object.keys(tasksDB).forEach(k => delete tasksDB[k]);
+      Object.assign(tasksDB, f);
+      renderTasks();
+    });
+    rtdb.ref('projMgmtDB').on('value', function(snap) {
+      if (!snap.exists()) return;
+      const f = JSON.parse(snap.val().data);
+      if (JSON.stringify(f) === JSON.stringify(projMgmtDB)) return;
+      Object.keys(projMgmtDB).forEach(k => delete projMgmtDB[k]);
+      Object.assign(projMgmtDB, f);
+      renderProjMgmt();
+    });
+
+  }).catch(e => { console.error(e); setSyncStatus('error'); });
+});
+</script>
+</body>
+</html>
